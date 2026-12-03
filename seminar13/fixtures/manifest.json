@@ -1,0 +1,15 @@
+{
+  "correct": null,
+  "missing_id": "id",
+  "missing_title": "title",
+  "null_title": "title",
+  "null_id": "id",
+  "wrong_id_type": "id",
+  "wrong_title_type": "title",
+  "wrong_rating_type": "vote_average",
+  "rating_below_zero": "vote_average",
+  "rating_above_ten": "vote_average",
+  "duplicate_id": "duplicate id",
+  "unknown_genre": "genre_ids",
+  "wrong_structure": "results"
+}

@@ -1,0 +1,13 @@
+**
+!app/
+!app/*.py
+!migrations/
+!migrations/*.sql
+!requirements.txt
+!schema.sql
+!enrich.sql
+!data_quality.py
+!load_movies.py
+!enrich_movies.py
+!etl/
+!etl/*.py
