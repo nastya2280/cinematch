@@ -1,0 +1,48 @@
+from heapq import nlargest
+
+
+def hard_match(movie, pref, relaxed=False):
+    for field, key, delta, lower in (
+        ("rating", "min_rating", 0.5, True),
+        ("year", "year_from", 5, True),
+        ("year", "year_to", 5, False),
+        ("runtime", "max_runtime", 15, False),
+    ):
+        bound = pref.get(key)
+        if bound is None:
+            continue
+        value = movie.get(field)
+        adjusted = float(bound) + ((-delta if lower else delta) if relaxed else 0)
+        if value is None or (value < adjusted if lower else value > adjusted):
+            return False
+    return True
+
+
+def rank_movies(movies, members, *, limit=20, mode="strict"):
+    if not members:
+        return []
+    profiles = [(member["user_id"], member, set(member.get("genres") or [])) for member in members]
+    ranked = []
+    for movie in movies:
+        actual = set(movie["genres"])
+        breakdown = []
+        for user_id, pref, desired in profiles:
+            score = len(actual & desired) / len(desired) if desired else 1.0
+            passes = hard_match(movie, pref)
+            breakdown.append({
+                "user_id": user_id, "score": score,
+                "meets_constraints": passes,
+                "meets_relaxed_constraints": passes or hard_match(movie, pref, True),
+            })
+        passed = sum(person["meets_constraints"] for person in breakdown)
+        relaxed = passed < len(breakdown)
+        if mode == "strict" and not all(person["meets_relaxed_constraints"] for person in breakdown):
+            continue
+        scores = [p["score"] for p in breakdown]
+        group_score = 0.6 * min(scores) + 0.4 * sum(scores) / len(scores)
+        rank = (passed if mode == "compromise" else int(not relaxed), group_score,
+                movie.get("rating") or 0, movie.get("vote_count") or 0, -movie["id"])
+        ranked.append((rank, {"movie": movie, "group_score": round(group_score, 4),
+                              "match_per_user": breakdown,
+                              "relaxed": mode == "strict" and relaxed}))
+    return [result for _, result in nlargest(limit, ranked, key=lambda item: item[0])]

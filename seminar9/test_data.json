@@ -1,0 +1,10 @@
+{
+  "genres": [{"id":35,"name":"Комедия"}],
+  "movies": [
+    {"id":1900000001,"title":"Тестовый фильм","original_title":"Test Movie","release_date":"2020-05-10","vote_average":7.5,"vote_count":100,"popularity":12.5,"genre_ids":[35]},
+    {"id":1900000002,"title":"Неполные данные","overview":"","release_date":"","genre_ids":[]},
+    {"id":1900000003,"vote_average":6,"genre_ids":[35]},
+    {"id":1900000004,"title":"Неверный рейтинг","vote_average":15,"genre_ids":[35]},
+    {"id":1900000005,"title":"Возможный дубль","original_title":" test   movie ","release_date":"2020-05-10","genre_ids":[35]}
+  ]
+}

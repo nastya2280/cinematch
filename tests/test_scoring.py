@@ -1,0 +1,37 @@
+from app.scoring import rank_movies
+
+
+def film(id, genres, rating=8, year=2015, runtime=110):
+    return {"id": id, "genres": genres, "rating": rating, "year": year, "runtime": runtime}
+
+
+def test_group_score_prioritises_satisfying_both_participants():
+    movies = [film(1, [35]), film(2, [35, 878])]
+    members = [{"user_id": 1, "genres": [35]}, {"user_id": 2, "genres": [878]}]
+    results = rank_movies(movies, members)
+    assert [row["movie"]["id"] for row in results] == [2, 1]
+    assert [row["group_score"] for row in results] == [1, 0.2]
+
+
+def test_strict_fills_with_relaxed_matches_without_displacing_exact_results():
+    movies = [film(1, [35], rating=7.6), film(2, [878]), film(3, [35], rating=7.4)]
+    members = [{"user_id": 1, "genres": [35], "min_rating": 8}]
+    results = rank_movies(movies, members)
+    assert [row["movie"]["id"] for row in results] == [2, 1]
+    assert [row["relaxed"] for row in results] == [False, True]
+    assert rank_movies(movies, members, limit=1)[0]["movie"]["id"] == 2
+
+
+def test_compromise_ranks_hard_filters_before_genre_score_for_five_members():
+    members = [{"user_id": i, "genres": [35], "min_rating": 8} for i in range(5)]
+    movies = [film(1, [35], rating=6), film(2, [878], rating=9)]
+    result = rank_movies(movies, members, mode="compromise")
+    assert result[0]["movie"]["id"] == 2
+    assert len(result[0]["match_per_user"]) == 5
+    assert not result[1]["match_per_user"][0]["meets_constraints"]
+    assert not result[1]["relaxed"]
+
+
+def test_strict_does_not_return_candidates_with_missing_constrained_fields():
+    assert not rank_movies([film(1, [], runtime=None)], [{"user_id": 1, "max_runtime": 100}])
+    assert not rank_movies([film(1, [])], [])
