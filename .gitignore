@@ -1,5 +1,3 @@
-.env
-.venv/__pucache__/
 # Local configuration, operating system and IDE
 .env
 .env.*
@@ -21,3 +19,6 @@ htmlcov/
 *.backup
 *.sqlite*
 /backups/
+
+# Generated coursework reports
+/coursework/seminar13/evidence/

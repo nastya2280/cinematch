@@ -2,7 +2,7 @@ import os
 import time
 from contextlib import contextmanager
 
-import psycopg2
+import psycopg
 import requests
 from dotenv import load_dotenv
 
@@ -18,11 +18,9 @@ def connect():
             "host": "DB_HOST", "port": "DB_PORT", "dbname": "DB_NAME",
             "user": "DB_USER", "password": "DB_PASSWORD",
         }.items() if (value := os.environ.get(name))})
-    conn = psycopg2.connect(dsn, **params)
-    try:
+    with psycopg.connect(dsn, **params) as conn:
         yield conn
-    finally:
-        conn.close()
+
 
 
 def tmdb_get(path, **params):

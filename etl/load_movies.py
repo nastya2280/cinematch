@@ -2,9 +2,7 @@ import argparse
 import logging
 import time
 
-from psycopg2.extras import execute_values
-
-from data_quality import ingest_page
+from etl.data_quality import ingest_page
 from etl.tmdb import connect, tmdb_get
 
 logger = logging.getLogger(__name__)
@@ -15,9 +13,8 @@ def load(conn, start_page, pages):
 
     # 1. Жанры (сначала, потому что movie_genres ссылается на них)
     genres = tmdb_get("/genre/movie/list")["genres"]
-    execute_values(
-        cur,
-        """INSERT INTO genres (id, name) VALUES %s
+    cur.executemany(
+        """INSERT INTO genres (id, name) VALUES (%s, %s)
            ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name""",
         [(g["id"], g["name"]) for g in genres],
     )

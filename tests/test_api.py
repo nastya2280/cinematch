@@ -141,3 +141,50 @@ def test_health_returns_503_without_database():
         response = client.get("/api/health")
         assert response.status_code == 503
         assert response.json()["error"] == "database_unavailable"
+
+
+@pytest.mark.parametrize("mode", ["strict", "relaxed", "compromise"])
+def test_sql_candidate_filter_preserves_ranking(api, mode):
+    from app.catalog import MOVIE, GENRES, movie_json, recommendation_candidates
+    from app.scoring import rank_movies
+
+    _, settings = api
+    members = [
+        {"user_id": 1, "genres": [35], "min_rating": 8, "year_from": 2010, "max_runtime": 105},
+        {"user_id": 2, "genres": [878], "year_to": 2018},
+    ]
+    with connection(settings) as db:
+        all_movies = [movie_json(row) for row in db.execute(f"SELECT {MOVIE}, {GENRES} FROM movies m")]
+        expected = rank_movies(all_movies, members, mode=mode)
+        actual = rank_movies(recommendation_candidates(db, members, mode), members, mode=mode)
+    assert actual == expected
+
+
+def test_etl_load_and_enrich_with_psycopg3(api, monkeypatch):
+    from etl import load_movies, enrich_movies
+    from psycopg.rows import tuple_row
+
+    _, settings = api
+    ids = [1900000000, 1900000001]
+    def payload(path, **params):
+        if path == "/genre/movie/list":
+            return {"genres": [{"id": 35, "name": "Комедия"}]}
+        return {"total_pages": 1, "results": [
+            {"id": id, "title": "ETL test", "genre_ids": [35], "vote_average": 8}
+            for id in ids
+        ]}
+    monkeypatch.setattr(load_movies, "tmdb_get", payload)
+    monkeypatch.setattr(load_movies.time, "sleep", lambda _: None)
+    monkeypatch.setattr(enrich_movies, "tmdb_get", lambda *a, **k: {"runtime": 99, "credits": {}})
+    try:
+        with connection(settings) as db:
+            # ETL connections use tuple rows, unlike the API connection factory.
+            db.row_factory = tuple_row
+            load_movies.load(db, 1, 1)
+            enrich_movies.enrich(db, 100, False, 0)
+            assert not db.closed
+            rows = db.execute("SELECT runtime FROM movies WHERE id = ANY(%s) ORDER BY id", (ids,)).fetchall()
+            assert rows == [(99,), (99,)]
+    finally:
+        with connection(settings) as db:
+            db.execute("DELETE FROM movies WHERE id = ANY(%s)", (ids,))

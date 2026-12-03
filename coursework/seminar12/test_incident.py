@@ -7,7 +7,7 @@ import traceback
 import unittest
 from unittest.mock import Mock
 
-from data_quality import BatchValidationError, ingest_page
+from etl.data_quality import BatchValidationError, ingest_page
 
 HERE = Path(__file__).resolve().parent
 GOOD = json.loads((HERE / 'tmdb_correct.json').read_text())
@@ -50,8 +50,8 @@ class PreflightTests(unittest.TestCase):
 @unittest.skipUnless(os.getenv('CINEMATCH_S12_DSN'), 'CINEMATCH_S12_DSN is required')
 class IncidentTests(unittest.TestCase):
     def setUp(self):
-        import psycopg2
-        self.conn = psycopg2.connect(os.environ['CINEMATCH_S12_DSN'])
+        import psycopg
+        self.conn = psycopg.connect(os.environ['CINEMATCH_S12_DSN'])
         self.addCleanup(self.conn.close)
         with self.conn.cursor() as cur:
             cur.execute('SELECT current_database()')
@@ -101,12 +101,12 @@ class IncidentTests(unittest.TestCase):
                          {row['id']:row['title'] for row in GOOD['results']})
 
     def test_sql_failure_rolls_back_whole_page(self):
-        import psycopg2
+        import psycopg
         # First record is written, second encounters an FK failure: both roll back.
         changed=copy.deepcopy(GOOD)
         changed['results'][1]['genre_ids']=[999]
         baseline=state(self.conn)
-        with self.assertRaises(psycopg2.errors.ForeignKeyViolation):
+        with self.assertRaises(psycopg.errors.ForeignKeyViolation):
             ingest_page(self.conn,changed,{35,999},LOGGER)
         self.assertEqual(state(self.conn),baseline)
 

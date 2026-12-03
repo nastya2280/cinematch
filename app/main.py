@@ -140,8 +140,11 @@ def recommendations(group_id: UUID, mode: Mode = "strict", limit: int = Query(20
                     caller=Depends(current_user), db=Depends(database)):
     group_for_member(db, group_id, caller)
     members = accounts.get_members(db, group_id)
-    candidates = db.execute(f"SELECT {catalog.MOVIE}, {catalog.GENRES} FROM movies m")
-    return rank_movies((catalog.movie_json(row) for row in candidates), members, limit=limit, mode=mode)
+    candidates = catalog.recommendation_candidates(db, members, mode)
+    try:
+        return rank_movies(candidates, members, limit=limit, mode=mode)
+    finally:
+        candidates.close()
 
 
 def create_app(settings: Settings | None = None):

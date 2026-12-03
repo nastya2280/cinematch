@@ -10,9 +10,9 @@ import subprocess
 import sys
 import tempfile
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from data_quality import validate_page
+from etl.data_quality import validate_page
 
 
 def main():
@@ -28,9 +28,9 @@ def main():
         print('QUALITY PASS')
         return 0
     try:
-        import psycopg2
+        import psycopg
     except ImportError:
-        print('Install psycopg2-binary in the selected Python environment',file=sys.stderr)
+        print('Install psycopg[binary] in the selected Python environment',file=sys.stderr)
         return 2
     pg_bin=os.getenv('PG_BIN')
     if not pg_bin:
@@ -40,12 +40,12 @@ def main():
     if not (pg_bin/'initdb').exists():
         print('Set PG_BIN to PostgreSQL bin directory',file=sys.stderr)
         return 2
-    evidence=ROOT/'seminar13'/'evidence';evidence.mkdir(exist_ok=True)
+    evidence=ROOT/'coursework'/'seminar13'/'evidence';evidence.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cm13-',dir='/private/tmp' if sys.platform=='darwin' else '/tmp') as tmp:
         cluster=Path(tmp)/'data';socket=Path(tmp)/'s';socket.mkdir(mode=0o700)
         env={k:v for k,v in os.environ.items() if not k.startswith('PG')}
         env.update(PGHOST=str(socket),PGPORT='55447',PGUSER=getpass.getuser(),PGDATABASE='postgres',PYTHONDONTWRITEBYTECODE='1')
-        for var,db in [('CINEMATCH_TEST_DSN','cinematch_test'),('CINEMATCH_S12_DSN','cinematch_s12_test'),('CINEMATCH_S13_DSN','cinematch_s13_test')]:
+        for var,db in [('CINEMATCH_S9_DSN','cinematch_test'),('CINEMATCH_S12_DSN','cinematch_s12_test'),('CINEMATCH_S13_DSN','cinematch_s13_test')]:
             env[var]=f'host={socket} port=55447 dbname={db} user={getpass.getuser()}'
         env.pop('CINEMATCH_S12_EVIDENCE',None)
         started=False
@@ -61,10 +61,10 @@ def main():
                 started=True
                 for db in ('cinematch_test','cinematch_s12_test','cinematch_s13_test'):
                     run([pg_bin/'createdb',db])
-                    for schema in ('schema.sql','enrich.sql','seminar9/constraints.sql'):
+                    for schema in ('schema.sql','enrich.sql','coursework/seminar9/constraints.sql'):
                         run([pg_bin/'psql','-X','-v','ON_ERROR_STOP=1','-d',db,'-f',ROOT/schema])
                 for suite in ('seminar9','seminar12','seminar13'):
-                    run([sys.executable,'-B','-m','unittest','discover','-s',suite,'-p','test_*.py','-v'])
+                    run([sys.executable,'-B','-m','unittest','discover','-s',str(ROOT/'coursework'/suite),'-p','test_*.py','-v'])
             except (subprocess.CalledProcessError,OSError) as exc:
                 code=1;log.write(f'QUALITY FAIL: {exc}\n');print(f'QUALITY FAIL: {exc}',file=sys.stderr)
             finally:

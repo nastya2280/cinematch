@@ -3,7 +3,7 @@ import logging
 import os
 from pathlib import Path
 import unittest
-from data_quality import validate_movie, ingest_movies
+from etl.data_quality import validate_movie, ingest_movies
 
 DATA = json.loads(Path(__file__).with_name('test_data.json').read_text())
 
@@ -34,11 +34,11 @@ class ValidationTests(unittest.TestCase):
             with self.subTest(patch=patch), self.assertRaises(ValueError):
                 validate_movie(dict(DATA['movies'][0], **patch), {35})
 
-@unittest.skipUnless(os.getenv('CINEMATCH_TEST_DSN'), 'CINEMATCH_TEST_DSN is not configured')
+@unittest.skipUnless(os.getenv('CINEMATCH_S9_DSN'), 'CINEMATCH_S9_DSN is not configured')
 class DatabaseTests(unittest.TestCase):
     def setUp(self):
-        import psycopg2
-        self.conn = psycopg2.connect(os.environ['CINEMATCH_TEST_DSN'])
+        import psycopg
+        self.conn = psycopg.connect(os.environ['CINEMATCH_S9_DSN'])
         with self.conn.cursor() as cur:
             cur.execute('SELECT current_database()')
             if cur.fetchone()[0] != 'cinematch_test':
@@ -79,14 +79,14 @@ class DatabaseTests(unittest.TestCase):
             cur.execute('SELECT id FROM movies')
             self.assertEqual(cur.fetchall(), [(1900000001,)])
 
-@unittest.skipUnless(os.getenv('CINEMATCH_TEST_DSN'), 'CINEMATCH_TEST_DSN is not configured')
+@unittest.skipUnless(os.getenv('CINEMATCH_S9_DSN'), 'CINEMATCH_S9_DSN is not configured')
 class IntegrityTests(DatabaseTests):
     # Reuse setup only; inherited integration tests are suppressed below.
     test_tc01_load_and_reload = None
     test_tc02_reject_missing_title_and_continue = None
 
     def test_foreign_keys_and_postgresql_types(self):
-        import psycopg2
+        import psycopg
         ingest_movies(self.conn, [DATA['movies'][0]], {35}, logging.getLogger(__name__))
         with self.conn.cursor() as cur:
             cur.execute("INSERT INTO people (id,name) VALUES (10,'Test Person')")
@@ -100,7 +100,7 @@ class IntegrityTests(DatabaseTests):
             "INSERT INTO movie_directors VALUES (1900000001,999)",
         ):
             with self.subTest(sql=sql):
-                with self.assertRaises(psycopg2.errors.ForeignKeyViolation):
+                with self.assertRaises(psycopg.errors.ForeignKeyViolation):
                     with self.conn.cursor() as cur:
                         cur.execute(sql)
                 self.conn.rollback()
@@ -109,7 +109,7 @@ class IntegrityTests(DatabaseTests):
             "INSERT INTO movies (id,title,release_date) VALUES (1,'bad','2020-02-30')",
         ):
             with self.subTest(sql=sql):
-                with self.assertRaises(psycopg2.DataError):
+                with self.assertRaises(psycopg.DataError):
                     with self.conn.cursor() as cur:
                         cur.execute(sql)
                 self.conn.rollback()

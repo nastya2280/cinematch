@@ -2,7 +2,7 @@ import logging
 
 import pytest
 
-from data_quality import BatchValidationError, validate_page
+from etl.data_quality import BatchValidationError, validate_page
 from etl.tmdb import tmdb_get
 
 

@@ -75,3 +75,31 @@ def movie_detail(db, movie_id):
         (movie_id,),
     ).fetchall()
     return movie
+
+
+def recommendation_candidates(db, members, mode):
+    """Stream candidates without discarding any possible top-ranked result."""
+    where, args = [], []
+    if mode != "compromise":
+        relaxed = mode == "relaxed"
+        for field, column, delta, lower in (
+            ("min_rating", "m.vote_average", 0.5, True),
+            ("year_from", "EXTRACT(YEAR FROM m.release_date)", 5, True),
+            ("year_to", "EXTRACT(YEAR FROM m.release_date)", 5, False),
+            ("max_runtime", "m.runtime", 15, False),
+        ):
+            bounds = [member[field] for member in members if member.get(field) is not None]
+            if not bounds:
+                continue
+            bound = max(bounds) if lower else min(bounds)
+            if relaxed:
+                bound += -delta if lower else delta
+            where.append(f"{column} {'>=' if lower else '<='} %s")
+            args.append(bound)
+    clause = " AND ".join(where) if where else "TRUE"
+    # A named cursor fetches batches from PostgreSQL, including in compromise mode.
+    with db.cursor(name="recommendation_candidates") as cursor:
+        cursor.itersize = 256
+        cursor.execute(f"SELECT {MOVIE}, {GENRES} FROM movies m WHERE {clause}", args)
+        for row in cursor:
+            yield movie_json(row)

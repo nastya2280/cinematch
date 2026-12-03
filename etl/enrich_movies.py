@@ -29,7 +29,7 @@ def save_people(cur, movie_id, people, cast=False):
 
 
 def enrich(conn, limit, refresh, min_votes):
-    with conn:
+    with conn.transaction():
         with conn.cursor() as cur:
             cur.execute("""
                 SELECT id FROM movies WHERE (%s OR details_loaded_at IS NULL)
@@ -55,7 +55,7 @@ def enrich(conn, limit, refresh, min_votes):
         else:
             loaded += 1
         credits = details.get("credits") or {}
-        with conn:
+        with conn.transaction():
             with conn.cursor() as cur:
                 cur.execute("""
                     UPDATE movies SET runtime=%s,tagline=%s,

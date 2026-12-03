@@ -13,10 +13,10 @@ def test_group_score_prioritises_satisfying_both_participants():
     assert [row["group_score"] for row in results] == [1, 0.2]
 
 
-def test_strict_fills_with_relaxed_matches_without_displacing_exact_results():
+def test_relaxed_fills_without_displacing_exact_results():
     movies = [film(1, [35], rating=7.6), film(2, [878]), film(3, [35], rating=7.4)]
     members = [{"user_id": 1, "genres": [35], "min_rating": 8}]
-    results = rank_movies(movies, members)
+    results = rank_movies(movies, members, mode="relaxed")
     assert [row["movie"]["id"] for row in results] == [2, 1]
     assert [row["relaxed"] for row in results] == [False, True]
     assert rank_movies(movies, members, limit=1)[0]["movie"]["id"] == 2
@@ -35,3 +35,18 @@ def test_compromise_ranks_hard_filters_before_genre_score_for_five_members():
 def test_strict_does_not_return_candidates_with_missing_constrained_fields():
     assert not rank_movies([film(1, [], runtime=None)], [{"user_id": 1, "max_runtime": 100}])
     assert not rank_movies([film(1, [])], [])
+
+
+def test_strict_never_weakens_any_constraint():
+    member = {"user_id": 1, "min_rating": 8, "year_from": 2010,
+              "year_to": 2020, "max_runtime": 110}
+    movies = [film(1, []), film(2, [], rating=7.6), film(3, [], year=2009),
+              film(4, [], year=2021), film(5, [], runtime=111)]
+    assert [r["movie"]["id"] for r in rank_movies(iter(movies), [member])] == [1]
+    assert len(rank_movies(iter(movies), [member], mode="relaxed")) == 5
+
+
+def test_streamed_ranking_keeps_best_results_and_stable_ties():
+    movies = (film(i, [], rating=8) for i in range(10000, 0, -1))
+    result = rank_movies(movies, [{"user_id": 1}], limit=3)
+    assert [r["movie"]["id"] for r in result] == [1, 2, 3]

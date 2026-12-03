@@ -18,8 +18,8 @@ curl -fsS http://localhost:8000/api/health
 Миграции применяются автоматически. На чистом запуске каталог пуст до импорта. Для быстрого прогона:
 
 ```bash
-docker compose exec app python load_movies.py --pages 5
-docker compose exec app python enrich_movies.py --limit 100
+docker compose exec app python -m etl.load_movies --pages 5
+docker compose exec app python -m etl.enrich_movies --limit 100
 curl -fsS 'http://localhost:8000/api/movies?min_rating=7&limit=3'
 ```
 
@@ -28,9 +28,15 @@ curl -fsS 'http://localhost:8000/api/movies?min_rating=7&limit=3'
 ## Что лежит в репозитории
 
 - `app/` — API, модели запросов, каталог, операции с группами и формула подбора.
-- `etl/`, `load_movies.py`, `enrich_movies.py`, `data_quality.py` — импорт, обогащение и валидация данных.
+- `etl/` — импорт, обогащение и валидация данных.
 - `schema.sql`, `enrich.sql`, `migrations/` — схема PostgreSQL и история миграций.
-- `tests/` — тесты подбора, ETL и цепочки API → PostgreSQL; `seminar*/` — материалы отдельных учебных этапов, не рантайм приложения.
+- `tests/` — тесты подбора, ETL и цепочки API → PostgreSQL; `coursework/seminar*/` — материалы отдельных учебных этапов, не рантайм приложения.
 - `docs/backend.md` — запуск без Docker, API, БД, алгоритм, тесты и порядок работы в команде.
 
 Данные о фильмах и постеры предоставляет [TMDB](https://www.themoviedb.org/). Проект использует API TMDB, но не одобрен и не сертифицирован TMDB. База каталога и учётные данные не входят в репозиторий.
+
+## Режимы подбора
+
+`strict` соблюдает исходные ограничения всех участников. Прежнее поведение с допустимым ослаблением доступно явно как `mode=relaxed`; `compromise` ранжирует по числу участников с выполненными ограничениями. Клиентам, ожидающим старое поведение strict, нужно передавать `mode=relaxed`.
+
+Скрипты импорта запускаются как модули: `python -m etl.load_movies` и `python -m etl.enrich_movies`. Учебные этапы сохранены в [coursework/](coursework/README.md).

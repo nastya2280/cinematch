@@ -1,7 +1,6 @@
 fastapi>=0.115,<1
 uvicorn>=0.34,<1
 psycopg[binary]>=3.2,<4
-psycopg2-binary>=2.9.11,<3
 pydantic>=2.10,<3
 python-dotenv>=1,<2
 requests>=2.32,<3

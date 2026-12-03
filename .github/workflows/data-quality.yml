@@ -12,14 +12,14 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y postgresql
-          python -m pip install psycopg2-binary
+          python -m pip install -r requirements-dev.txt
       - name: Run isolated data tests
         run: |
           export PG_BIN="$(pg_config --bindir)"
-          python -B seminar13/run_quality.py
+          python -B coursework/seminar13/run_quality.py
       - name: Upload evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: data-quality-evidence
-          path: seminar13/evidence/
+          path: coursework/seminar13/evidence/

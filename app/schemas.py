@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
 DbId = Annotated[int, Field(ge=1, le=2147483647)]
 Sort = Literal["popular", "rating", "newest", "oldest", "title"]
-Mode = Literal["strict", "compromise"]
+Mode = Literal["strict", "relaxed", "compromise"]
 
 
 class Input(BaseModel):

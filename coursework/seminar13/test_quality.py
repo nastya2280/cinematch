@@ -5,8 +5,8 @@ import subprocess
 import sys
 from pathlib import Path
 import unittest
-from data_quality import validate_page, ingest_page, BatchValidationError
-from seminar13.catalog import check_catalog
+from etl.data_quality import validate_page, ingest_page, BatchValidationError
+from coursework.seminar13.catalog import check_catalog
 
 FIXTURES=Path(__file__).with_name('fixtures')
 LOG=logging.getLogger(__name__)
@@ -33,11 +33,11 @@ class CommandTests(unittest.TestCase):
                 result=subprocess.run([sys.executable,'-B',str(FIXTURES.parent/'run_quality.py'),'--fixture',str(FIXTURES/(name+'.json'))],capture_output=True,text=True)
                 self.assertEqual(result.returncode,0 if rule is None else 1,result.stdout+result.stderr)
 
-@unittest.skipUnless(os.getenv('CINEMATCH_S13_DSN'),'Use seminar13/run_quality.py')
+@unittest.skipUnless(os.getenv('CINEMATCH_S13_DSN'),'Use coursework/seminar13/run_quality.py')
 class CatalogTests(unittest.TestCase):
     def setUp(self):
-        import psycopg2
-        self.conn=psycopg2.connect(os.environ['CINEMATCH_S13_DSN'])
+        import psycopg
+        self.conn=psycopg.connect(os.environ['CINEMATCH_S13_DSN'])
         self.addCleanup(self.conn.close)
         with self.conn.cursor() as cur:
             cur.execute('SELECT current_database()')
