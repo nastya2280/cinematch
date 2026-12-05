@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MIGRATIONS = (
     ("001_catalog", (ROOT / "schema.sql", ROOT / "enrich.sql")),
     ("002_backend", (ROOT / "migrations" / "002_backend.sql",)),
+    ("003_preference_filters", (ROOT / "migrations" / "003_preference_filters.sql",)),
 )
 
 

@@ -2,6 +2,14 @@ from heapq import nlargest
 
 
 def hard_match(movie, pref, relaxed=False):
+    for key, field in (("actor_id", "_actor_ids"), ("director_id", "_director_ids")):
+        person_id = pref.get(key)
+        if person_id is not None and person_id not in movie.get(field, []):
+            return False
+    query = (pref.get("q") or "").strip().casefold()
+    if query and not any(query in (movie.get(field) or "").casefold()
+                         for field in ("title", "original_title")):
+        return False
     for field, key, delta, lower in (
         ("rating", "min_rating", 0.5, True),
         ("year", "year_from", 5, True),
@@ -46,7 +54,7 @@ def rank_movies(movies, members, *, limit=20, mode="strict"):
             rank = (passed if mode == "compromise" else int(not relaxed), group_score,
                     movie.get("rating") or 0, movie.get("vote_count") or 0, -movie["id"])
             yield rank, {
-                "movie": movie, "group_score": round(group_score, 4),
+                "movie": {k: v for k, v in movie.items() if not k.startswith("_")}, "group_score": round(group_score, 4),
                 "match_per_user": breakdown,
                 "relaxed": mode == "relaxed" and relaxed,
             }

@@ -21,8 +21,23 @@ def api():
         assert target == {"name": "cinematch_test", "movies": None}, "Use a fresh dedicated database named cinematch_test"
     with pytest.MonkeyPatch.context() as mp:
         mp.setenv("DATABASE_URL", dsn)
+        import importlib
+        migration_module = importlib.import_module("app.migrate")
+        with pytest.MonkeyPatch.context() as legacy:
+            legacy.setattr(migration_module, "MIGRATIONS", migration_module.MIGRATIONS[:2])
+            migrate()
+        # Upgrade an existing profile, not only an empty installation.
+        from app.accounts import create_user
+        with connection(settings) as db:
+            old_user = create_user(db, "Migration probe")["user_id"]
+            db.execute("INSERT INTO preferences(user_id,min_rating) VALUES (%s,7)", (old_user,))
         migrate()
         migrate()
+        with connection(settings) as db:
+            saved = db.execute("SELECT min_rating,actor_id,director_id,q FROM preferences WHERE user_id=%s", (old_user,)).fetchone()
+            assert saved["min_rating"] == 7
+            assert saved["actor_id"] is saved["director_id"] is saved["q"] is None
+            db.execute("DELETE FROM users WHERE id=%s", (old_user,))
     with connection(settings) as db:
         db.execute("INSERT INTO genres(id,name) VALUES (35,'Комедия'),(878,'Фантастика')")
         db.execute("""
@@ -170,7 +185,7 @@ def test_etl_load_and_enrich_with_psycopg3(api, monkeypatch):
         if path == "/genre/movie/list":
             return {"genres": [{"id": 35, "name": "Комедия"}]}
         return {"total_pages": 1, "results": [
-            {"id": id, "title": "ETL test", "genre_ids": [35], "vote_average": 8}
+            {"id": id, "title": "ETL test", "genre_ids": [35], "vote_average": 8, "vote_count": 99999}
             for id in ids
         ]}
     monkeypatch.setattr(load_movies, "tmdb_get", payload)
@@ -181,10 +196,57 @@ def test_etl_load_and_enrich_with_psycopg3(api, monkeypatch):
             # ETL connections use tuple rows, unlike the API connection factory.
             db.row_factory = tuple_row
             load_movies.load(db, 1, 1)
-            enrich_movies.enrich(db, 100, False, 0)
+            enrich_movies.enrich(db, 2, False, 99999)
             assert not db.closed
             rows = db.execute("SELECT runtime FROM movies WHERE id = ANY(%s) ORDER BY id", (ids,)).fetchall()
             assert rows == [(99,), (99,)]
     finally:
         with connection(settings) as db:
             db.execute("DELETE FROM movies WHERE id = ANY(%s)", (ids,))
+
+
+def test_extended_group_preferences_roundtrip_validation_and_modes(api):
+    client, _ = api
+    user, token = register(client, "Расширенные фильтры")
+    path = f"/api/users/{user}/preferences"
+    assert client.get(path, headers=token).json()["actor_id"] is None
+    preferences = {"actor_id": 10, "director_id": 11, "q": "  FUNNY  ", "min_rating": 8}
+    saved = client.put(path, headers=token, json=preferences)
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["q"] == "FUNNY"
+    assert client.get(path, headers=token).json() == saved.json()
+    for invalid in ({"actor_id": 11}, {"director_id": 10}, {"actor_id": 999},
+                    {"actor_id": 0}, {"director_id": -1}, {"q": "x" * 121}, {"q": "a\x00b"}):
+        assert client.put(path, headers=token, json=invalid).status_code == 422
+        assert client.get(path, headers=token).json() == saved.json()
+    group = client.post("/api/groups", headers=token, json={"name": "Все фильтры"}).json()
+    assert group["members"][0]["actor_id"] == 10
+    url = f"/api/groups/{group['group_id']}"
+    for mode in ("strict", "relaxed"):
+        response = client.get(url + "/recommendations", headers=token, params={"mode": mode})
+        assert response.status_code == 200, response.text
+        assert [r["movie"]["id"] for r in response.json()] == [1]
+        assert response.json()[0]["match_per_user"][0]["meets_constraints"]
+    rows = client.get(url + "/recommendations?mode=compromise", headers=token).json()
+    assert rows[0]["movie"]["id"] == 1
+    assert any(not r["match_per_user"][0]["meets_constraints"] for r in rows)
+    for query, expected in (("100%", [1]), ("100_", []), ("does not exist", [])):
+        assert client.put(path, headers=token, json={"q": query}).status_code == 200
+        rows = client.get(url + "/recommendations", headers=token).json()
+        assert [r["movie"]["id"] for r in rows] == expected
+    reset = client.put(path, headers=token, json={"genres": []}).json()
+    assert reset["actor_id"] is reset["director_id"] is reset["q"] is None
+
+
+@pytest.mark.parametrize("mode", ["strict", "relaxed", "compromise"])
+def test_people_sql_filter_preserves_full_catalog_results(api, mode):
+    from app.catalog import MOVIE, GENRES, CREDITS, movie_json, recommendation_candidates
+    from app.scoring import rank_movies
+
+    _, settings = api
+    # Includes conflicting roles and queries that only match the original title.
+    members = [{"user_id": 1, "actor_id": 10, "q": "FUNNY"},
+               {"user_id": 2, "director_id": 11, "min_rating": 8}]
+    with connection(settings) as db:
+        all_movies = [movie_json(row) for row in db.execute(f"SELECT {MOVIE}, {GENRES}, {CREDITS} FROM movies m")]
+        assert rank_movies(recommendation_candidates(db, members, mode), members, mode=mode) == rank_movies(all_movies, members, mode=mode)

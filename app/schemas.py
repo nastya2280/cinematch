@@ -31,6 +31,17 @@ class Filters(Input):
 
 class Preferences(Filters):
     genres: list[DbId] = Field(default_factory=list, max_length=30)
+    actor_id: DbId | None = None
+    director_id: DbId | None = None
+    q: str | None = Field(default=None, max_length=120)
+
+    @model_validator(mode="after")
+    def clean_query(self):
+        if self.q is not None:
+            if chr(0) in self.q:
+                raise ValueError("q must not contain a null character")
+            self.q = self.q.strip() or None
+        return self
 
 
 class CreateUser(Input):
@@ -101,6 +112,9 @@ class NewUser(BaseModel):
 
 
 class SavedPreferences(BaseModel):
+    actor_id: int | None = None
+    director_id: int | None = None
+    q: str | None = None
     genres: list[int]
     min_rating: float | None
     year_from: int | None

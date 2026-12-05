@@ -50,3 +50,27 @@ def test_streamed_ranking_keeps_best_results_and_stable_ties():
     movies = (film(i, [], rating=8) for i in range(10000, 0, -1))
     result = rank_movies(movies, [{"user_id": 1}], limit=3)
     assert [r["movie"]["id"] for r in result] == [1, 2, 3]
+
+
+def test_people_and_title_are_hard_constraints_in_strict_and_relaxed():
+    movies = [dict(film(1, []), title="Film 100%", original_title="Movie",
+                   _actor_ids=[10], _director_ids=[20]),
+              dict(film(2, []), title="Film 100%", _actor_ids=[11], _director_ids=[20])]
+    member = {"user_id": 1, "actor_id": 10, "director_id": 20, "q": "MOVIE"}
+    for mode in ("strict", "relaxed"):
+        result = rank_movies(movies, [member], mode=mode)
+        assert [r["movie"]["id"] for r in result] == [1]
+        assert "_actor_ids" not in result[0]["movie"]
+    assert rank_movies(movies, [{**member, "q": "100_"}]) == []
+    assert len(rank_movies(movies, [{**member, "q": "100%"}])) == 1
+
+
+def test_conflicting_people_preferences_can_only_compromise():
+    movies = [dict(film(1, []), _actor_ids=[10]), dict(film(2, []), _actor_ids=[11])]
+    members = [{"user_id": 1, "actor_id": 10}, {"user_id": 2, "actor_id": 11}]
+    assert rank_movies(movies, members) == []
+    assert rank_movies(movies, members, mode="relaxed") == []
+    results = rank_movies(movies, members, mode="compromise")
+    assert len(results) == 2
+    for result in results:
+        assert sum(p["meets_constraints"] for p in result["match_per_user"]) == 1

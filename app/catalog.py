@@ -19,6 +19,11 @@ GENRES = """
 ARRAY(SELECT genre_id FROM movie_genres WHERE movie_id=m.id ORDER BY genre_id) AS genres
 """
 
+CREDITS = """
+ARRAY(SELECT person_id FROM movie_cast WHERE movie_id=m.id ORDER BY person_id) AS _actor_ids,
+ARRAY(SELECT person_id FROM movie_directors WHERE movie_id=m.id ORDER BY person_id) AS _director_ids
+"""
+
 
 def movie_json(row):
     row = dict(row)
@@ -91,15 +96,20 @@ def recommendation_candidates(db, members, mode):
             bounds = [member[field] for member in members if member.get(field) is not None]
             if not bounds:
                 continue
-            bound = max(bounds) if lower else min(bounds)
+            bound = float(max(bounds) if lower else min(bounds))
             if relaxed:
                 bound += -delta if lower else delta
             where.append(f"{column} {'>=' if lower else '<='} %s")
             args.append(bound)
+        for field, table in (("actor_id", "movie_cast"), ("director_id", "movie_directors")):
+            for person_id in sorted({m[field] for m in members if m.get(field) is not None}):
+                where.append(f"EXISTS (SELECT 1 FROM {table} c WHERE c.movie_id=m.id AND c.person_id=%s)")
+                args.append(person_id)
     clause = " AND ".join(where) if where else "TRUE"
+    # Title queries are evaluated literally with Unicode casefold in the scorer.
     # A named cursor fetches batches from PostgreSQL, including in compromise mode.
     with db.cursor(name="recommendation_candidates") as cursor:
         cursor.itersize = 256
-        cursor.execute(f"SELECT {MOVIE}, {GENRES} FROM movies m WHERE {clause}", args)
+        cursor.execute(f"SELECT {MOVIE}, {GENRES}, {CREDITS} FROM movies m WHERE {clause}", args)
         for row in cursor:
             yield movie_json(row)
