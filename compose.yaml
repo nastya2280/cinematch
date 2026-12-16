@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:17-alpine
+    image: public.ecr.aws/docker/library/postgres:17-alpine@sha256:af0fdbc877fc571fd90e131fc083cd84b6ab35e2123a34192592c016cffb8428
     environment:
       POSTGRES_DB: ${DB_NAME:-cinematch}
       POSTGRES_USER: ${DB_USER:-cinematch}
@@ -14,6 +14,13 @@ services:
       retries: 20
   app:
     build: .
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     ports:
       - "127.0.0.1:8000:8000"
     environment:
