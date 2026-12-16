@@ -24,12 +24,13 @@ router = APIRouter()
 bearer = HTTPBearer(auto_error=False)
 
 
+# scope="function" в Depends: транзакция фиксируется до отправки ответа, а не после.
 def database(request: Request):
     with connection(request.app.state.settings) as db:
         yield db
 
 
-def current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bearer), db=Depends(database)):
+def current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bearer), db=Depends(database, scope="function")):
     if credentials is not None and 1 <= len(credentials.credentials) <= 128:
         user = db.execute("SELECT id FROM users WHERE token_hash=%s",
                           (accounts.hash_token(credentials.credentials),)).fetchone()
@@ -49,7 +50,7 @@ def catalog_filters(min_rating: float | None = Query(None, ge=0, le=10),
 
 
 @router.get("/health")
-def health(db=Depends(database)):
+def health(db=Depends(database, scope="function")):
     db.execute("SELECT 1").fetchone()
     return {"status": "ok", "database": "ok"}
 
@@ -60,7 +61,7 @@ def version():
         "commit_sha": os.getenv("CINEMATCH_COMMIT_SHA", "unknown"),
     }
 @router.get("/genres", response_model=list[Genre])
-def genres(db=Depends(database)):
+def genres(db=Depends(database, scope="function")):
     return db.execute("SELECT id,name FROM genres ORDER BY name,id").fetchall()
 
 
@@ -69,7 +70,7 @@ def movies(filters: Filters = Depends(catalog_filters), genres: list[str] | None
            q: str | None = Query(None, max_length=120), actor_id: DbId | None = None,
            director_id: DbId | None = None, sort: Sort = "popular",
            page: int = Query(1, ge=1, le=10000), limit: int = Query(20, ge=1, le=100),
-           db=Depends(database)):
+           db=Depends(database, scope="function")):
     try:
         raw = [part.strip() for value in (genres or []) for part in value.split(",")]
         if len(raw) > 30 or any(not item.isascii() or not item.isdigit() or len(item) > 10 for item in raw):
@@ -85,7 +86,7 @@ def movies(filters: Filters = Depends(catalog_filters), genres: list[str] | None
 
 
 @router.get("/movies/{movie_id}", response_model=MovieDetail)
-def movie(movie_id: DbId, db=Depends(database)):
+def movie(movie_id: DbId, db=Depends(database, scope="function")):
     result = catalog.movie_detail(db, movie_id)
     if result is None:
         raise HTTPException(404, "Movie not found")
@@ -93,7 +94,7 @@ def movie(movie_id: DbId, db=Depends(database)):
 
 
 @router.post("/users", status_code=201, response_model=NewUser)
-def create_user(body: CreateUser, db=Depends(database)):
+def create_user(body: CreateUser, db=Depends(database, scope="function")):
     return accounts.create_user(db, body.name)
 
 
@@ -103,25 +104,25 @@ def require_self(requested, caller):
 
 
 @router.get("/users/{user_id}/preferences", response_model=SavedPreferences)
-def preferences(user_id: UUID, caller=Depends(current_user), db=Depends(database)):
+def preferences(user_id: UUID, caller=Depends(current_user), db=Depends(database, scope="function")):
     require_self(user_id, caller)
     return accounts.read_preferences(db, caller)
 
 
 @router.put("/users/{user_id}/preferences", response_model=SavedPreferences)
-def set_preferences(user_id: UUID, body: Preferences, caller=Depends(current_user), db=Depends(database)):
+def set_preferences(user_id: UUID, body: Preferences, caller=Depends(current_user), db=Depends(database, scope="function")):
     require_self(user_id, caller)
     return accounts.set_preferences(db, caller, body)
 
 
 @router.post("/groups", status_code=201, response_model=Group)
-def create_group(body: CreateGroup, caller=Depends(current_user), db=Depends(database)):
+def create_group(body: CreateGroup, caller=Depends(current_user), db=Depends(database, scope="function")):
     require_self(body.created_by, caller)
     return accounts.create_group(db, caller, body.name)
 
 
 @router.post("/groups/{group_id}/members", response_model=Group)
-def join_group(group_id: UUID, body: JoinGroup | None = None, caller=Depends(current_user), db=Depends(database)):
+def join_group(group_id: UUID, body: JoinGroup | None = None, caller=Depends(current_user), db=Depends(database, scope="function")):
     require_self(body.user_id if body else None, caller)
     group = accounts.get_group(db, group_id)
     accounts.join_group(db, group_id, caller)
@@ -137,13 +138,13 @@ def group_for_member(db, group_id, caller):
 
 
 @router.get("/groups/{group_id}", response_model=Group)
-def group(group_id: UUID, caller=Depends(current_user), db=Depends(database)):
+def group(group_id: UUID, caller=Depends(current_user), db=Depends(database, scope="function")):
     return {**group_for_member(db, group_id, caller), "members": accounts.get_members(db, group_id)}
 
 
 @router.get("/groups/{group_id}/recommendations", response_model=list[Recommendation])
 def recommendations(group_id: UUID, mode: Mode = "strict", limit: int = Query(20, ge=1, le=100),
-                    caller=Depends(current_user), db=Depends(database)):
+                    caller=Depends(current_user), db=Depends(database, scope="function")):
     group_for_member(db, group_id, caller)
     members = accounts.get_members(db, group_id)
     candidates = catalog.recommendation_candidates(db, members, mode)
