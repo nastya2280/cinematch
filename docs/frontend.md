@@ -122,4 +122,4 @@ python -m playwright install chromium
 APP_URL=http://localhost:3000 python -m pytest tests/ui -q
 ```
 
-В GitHub Actions это делает `.github/workflows/frontend.yml`. Без `APP_URL` тесты пропускаются.
+Всё вместе, с подготовкой отдельного стенда, запускает `bash scripts/test_frontend.sh`. Его же выполняет `.github/workflows/frontend.yml`. Без `APP_URL` тесты пропускаются.
