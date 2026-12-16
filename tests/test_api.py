@@ -61,6 +61,13 @@ def register(client, name):
     return user["user_id"], {"Authorization": f"Bearer {user['token']}"}
 
 
+def test_canonical_health_reports_database_readiness(api):
+    client, _ = api
+    response = client.get("/api/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok", "database": "ok"}
+
+
 def test_catalog_combinations_and_pagination(api):
     client, _ = api
     assert client.get("/health").json()["database"] == "ok"
