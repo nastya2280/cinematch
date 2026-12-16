@@ -250,3 +250,18 @@ def test_people_sql_filter_preserves_full_catalog_results(api, mode):
     with connection(settings) as db:
         all_movies = [movie_json(row) for row in db.execute(f"SELECT {MOVIE}, {GENRES}, {CREDITS} FROM movies m")]
         assert rank_movies(recommendation_candidates(db, members, mode), members, mode=mode) == rank_movies(all_movies, members, mode=mode)
+def test_version_returns_build_metadata(monkeypatch):
+    monkeypatch.setenv("CINEMATCH_VERSION", "0.5.0-test")
+    monkeypatch.setenv("CINEMATCH_COMMIT_SHA", "test-sha-123")
+
+    settings = Settings(
+        database_url="host=/nonexistent-cinematch-socket dbname=cinematch_test"
+    )
+    with TestClient(create_app(settings)) as client:
+        response = client.get("/api/version")
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "version": "0.5.0-test",
+        "commit_sha": "test-sha-123",
+    }

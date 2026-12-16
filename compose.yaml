@@ -24,6 +24,8 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
     environment:
+      CINEMATCH_VERSION: ${CINEMATCH_VERSION:-unknown}
+      CINEMATCH_COMMIT_SHA: ${CINEMATCH_COMMIT_SHA:-unknown}
       DB_HOST: db
       DB_PORT: 5432
       DB_NAME: ${DB_NAME:-cinematch}
