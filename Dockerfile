@@ -16,6 +16,13 @@ COPY schema.sql enrich.sql ./
 COPY migrations/ migrations/
 COPY etl/ etl/
 COPY app/ app/
+# Сведения о сборке для /api/version. Передаёт CI; в конце файла, чтобы не сбивать кеш слоёв.
+ARG CINEMATCH_VERSION=unknown
+ARG CINEMATCH_COMMIT_SHA=unknown
+ENV CINEMATCH_VERSION=$CINEMATCH_VERSION CINEMATCH_COMMIT_SHA=$CINEMATCH_COMMIT_SHA
+LABEL org.opencontainers.image.source="https://github.com/nastya2280/cinematch" \
+      org.opencontainers.image.version=$CINEMATCH_VERSION \
+      org.opencontainers.image.revision=$CINEMATCH_COMMIT_SHA
 USER cine
 EXPOSE 8000
 CMD ["sh", "-c", "python -m app.migrate && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
