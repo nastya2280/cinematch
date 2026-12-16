@@ -1,4 +1,5 @@
 import logging
+import os
 from uuid import UUID
 
 import psycopg
@@ -52,7 +53,12 @@ def health(db=Depends(database)):
     db.execute("SELECT 1").fetchone()
     return {"status": "ok", "database": "ok"}
 
-
+@router.get("/version")
+def version():
+    return {
+        "version": os.getenv("CINEMATCH_VERSION", "unknown"),
+        "commit_sha": os.getenv("CINEMATCH_COMMIT_SHA", "unknown"),
+    }
 @router.get("/genres", response_model=list[Genre])
 def genres(db=Depends(database)):
     return db.execute("SELECT id,name FROM genres ORDER BY name,id").fetchall()
