@@ -13,6 +13,11 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
+
+class Skip(Exception):
+    """Проверку нечем выполнить: это не успех и не ошибка."""
+
+
 MOVIE_FIELDS = {"id", "title", "year", "rating", "poster_url", "genres"}
 
 
@@ -65,7 +70,7 @@ def movies(args):
 def card(args):
     items = body_of(args.base_url, "/api/movies?limit=1")["items"]
     if not items:
-        return "каталог пуст, карточку открыть нельзя"
+        raise Skip("каталог пуст, карточку открыть нельзя")
     data = body_of(args.base_url, f"/api/movies/{items[0]['id']}")
     assert {"cast", "directors"} <= set(data), sorted(data)
     return f"id={data['id']}"
@@ -106,14 +111,17 @@ def main():
     checks = [health, version, genres, movies, card, empty_search, bad_filter, cors]
     if args.skip_version:
         checks.remove(version)
-    failed = 0
+    passed = failed = 0
     for check in checks:
         try:
             print(f"PASS {check.__name__}: {check(args)}")
+            passed += 1
+        except Skip as reason:
+            print(f"SKIP {check.__name__}: {reason}")
         except (AssertionError, URLError, OSError, ValueError, KeyError) as error:
             failed += 1
             print(f"FAIL {check.__name__}: {error}")
-    print(f"Итог: {len(checks) - failed} из {len(checks)}")
+    print(f"Итог: прошло {passed}, ошибок {failed}, пропущено {len(checks) - passed - failed}")
     return 1 if failed else 0
 
 
