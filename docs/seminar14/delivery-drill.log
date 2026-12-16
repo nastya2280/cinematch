@@ -1,11 +1,11 @@
-опубликован 0.5.0-rc.1: localhost:5055/cinematch@sha256:2498c33ecad6b2178db82db86ed7deabacd14f43dac272d1c4fe91d557708f95
-опубликован 0.5.0-rc.2: localhost:5055/cinematch@sha256:22532fceba08b661c54c2fa60a4f18fc61cd953eae741ebf6009f66c15d2d8c2
+опубликован 0.5.0-rc.1: localhost:5055/cinematch@sha256:b860d1847e0a14daec4a171ef0bba32f3ba7986530382658dabdfedf6363099a
+опубликован 0.5.0-rc.2: localhost:5055/cinematch@sha256:c7046dca32bc355c56522e982143e2344c129da4baf825fd1907bacba192ee8c
 
 ### 1. Исходная версия
-[00:37:38] ОБНОВЛЕНИЕ
-[00:37:38] образ: localhost:5055/cinematch@sha256:2498c33ecad6b2178db82db86ed7deabacd14f43dac272d1c4fe91d557708f95
-[00:37:38] версия: 0.5.0-rc.1, коммит: 7ee41406e641758b3c6a045638f1cc3f48394aa1
-[00:37:50] контейнер app: healthy
+[00:42:25] ОБНОВЛЕНИЕ
+[00:42:25] образ: localhost:5055/cinematch@sha256:b860d1847e0a14daec4a171ef0bba32f3ba7986530382658dabdfedf6363099a
+[00:42:26] версия: 0.5.0-rc.1, коммит: 7ee41406e641758b3c6a045638f1cc3f48394aa1
+[00:42:37] контейнер app: healthy
 PASS health: {'status': 'ok', 'database': 'ok'}
 PASS version: {'version': '0.5.0-rc.1', 'commit_sha': '7ee41406e641758b3c6a045638f1cc3f48394aa1'}
 PASS genres: жанров: 0
@@ -15,17 +15,17 @@ PASS empty_search: 200, пустой список
 PASS bad_filter: 422 validation_error
 PASS cors: http://localhost:3000 разрешён, посторонний — нет
 Итог: прошло 7, ошибок 0, пропущено 1
-[00:37:51] ГОТОВО: обновление завершено
-[00:37:51] учебный каталог загружен
+[00:42:38] ГОТОВО: обновление завершено
+[00:42:39] учебный каталог загружен
 
 ### 2. Обновление
-[00:37:53] ОБНОВЛЕНИЕ
-[00:37:53] образ: localhost:5055/cinematch@sha256:22532fceba08b661c54c2fa60a4f18fc61cd953eae741ebf6009f66c15d2d8c2
-[00:37:53] версия: 0.5.0-rc.2, коммит: 95c6c0e2b865463c70fcdad4b92657ff91e632d2
-[00:38:00] резервная копия backups/20261217-003752.dump создана и проверена восстановлением
-[00:38:07] контейнер app: healthy
+[00:42:40] ОБНОВЛЕНИЕ
+[00:42:40] образ: localhost:5055/cinematch@sha256:c7046dca32bc355c56522e982143e2344c129da4baf825fd1907bacba192ee8c
+[00:42:41] версия: 0.5.0-rc.2, коммит: 61b8f7348c65b053935d2ef8a4170319fa4c7bc5
+[00:42:47] резервная копия backups/20261217-004239.dump создана и проверена восстановлением
+[00:42:55] контейнер app: healthy
 PASS health: {'status': 'ok', 'database': 'ok'}
-PASS version: {'version': '0.5.0-rc.2', 'commit_sha': '95c6c0e2b865463c70fcdad4b92657ff91e632d2'}
+PASS version: {'version': '0.5.0-rc.2', 'commit_sha': '61b8f7348c65b053935d2ef8a4170319fa4c7bc5'}
 PASS genres: жанров: 2
 PASS movies: фильмов: 3
 PASS card: id=6315
@@ -33,15 +33,15 @@ PASS empty_search: 200, пустой список
 PASS bad_filter: 422 validation_error
 PASS cors: http://localhost:3000 разрешён, посторонний — нет
 Итог: прошло 8, ошибок 0, пропущено 0
-[00:38:08] каталог не изменился: фильмов 3, отпечатки совпали
-[00:38:08] ГОТОВО: обновление завершено
+[00:42:56] каталог не изменился: фильмов 3, отпечатки совпали
+[00:42:56] ГОТОВО: обновление завершено
 
 ### 3. Откат
-[00:38:10] ОТКАТ
-[00:38:10] образ: localhost:5055/cinematch@sha256:2498c33ecad6b2178db82db86ed7deabacd14f43dac272d1c4fe91d557708f95
-[00:38:10] версия: 0.5.0-rc.1, коммит: 7ee41406e641758b3c6a045638f1cc3f48394aa1
-[00:38:17] резервная копия backups/20261217-003809.dump создана и проверена восстановлением
-[00:38:24] контейнер app: healthy
+[00:42:58] ОТКАТ
+[00:42:58] образ: localhost:5055/cinematch@sha256:b860d1847e0a14daec4a171ef0bba32f3ba7986530382658dabdfedf6363099a
+[00:42:58] версия: 0.5.0-rc.1, коммит: 7ee41406e641758b3c6a045638f1cc3f48394aa1
+[00:43:04] резервная копия backups/20261217-004256.dump создана и проверена восстановлением
+[00:43:11] контейнер app: healthy
 PASS health: {'status': 'ok', 'database': 'ok'}
 PASS version: {'version': '0.5.0-rc.1', 'commit_sha': '7ee41406e641758b3c6a045638f1cc3f48394aa1'}
 PASS genres: жанров: 2
@@ -51,17 +51,17 @@ PASS empty_search: 200, пустой список
 PASS bad_filter: 422 validation_error
 PASS cors: http://localhost:3000 разрешён, посторонний — нет
 Итог: прошло 8, ошибок 0, пропущено 0
-[00:38:26] каталог не изменился: фильмов 3, отпечатки совпали
-[00:38:26] ГОТОВО: откат завершён
+[00:43:13] каталог не изменился: фильмов 3, отпечатки совпали
+[00:43:13] ГОТОВО: откат завершён
 
 ### 4. Повторное обновление
-[00:38:27] ОБНОВЛЕНИЕ
-[00:38:27] образ: localhost:5055/cinematch@sha256:22532fceba08b661c54c2fa60a4f18fc61cd953eae741ebf6009f66c15d2d8c2
-[00:38:28] версия: 0.5.0-rc.2, коммит: 95c6c0e2b865463c70fcdad4b92657ff91e632d2
-[00:38:34] резервная копия backups/20261217-003826.dump создана и проверена восстановлением
-[00:38:42] контейнер app: healthy
+[00:43:14] ОБНОВЛЕНИЕ
+[00:43:14] образ: localhost:5055/cinematch@sha256:c7046dca32bc355c56522e982143e2344c129da4baf825fd1907bacba192ee8c
+[00:43:15] версия: 0.5.0-rc.2, коммит: 61b8f7348c65b053935d2ef8a4170319fa4c7bc5
+[00:43:21] резервная копия backups/20261217-004313.dump создана и проверена восстановлением
+[00:43:28] контейнер app: healthy
 PASS health: {'status': 'ok', 'database': 'ok'}
-PASS version: {'version': '0.5.0-rc.2', 'commit_sha': '95c6c0e2b865463c70fcdad4b92657ff91e632d2'}
+PASS version: {'version': '0.5.0-rc.2', 'commit_sha': '61b8f7348c65b053935d2ef8a4170319fa4c7bc5'}
 PASS genres: жанров: 2
 PASS movies: фильмов: 3
 PASS card: id=6315
@@ -69,9 +69,9 @@ PASS empty_search: 200, пустой список
 PASS bad_filter: 422 validation_error
 PASS cors: http://localhost:3000 разрешён, посторонний — нет
 Итог: прошло 8, ошибок 0, пропущено 0
-[00:38:43] каталог не изменился: фильмов 3, отпечатки совпали
-[00:38:43] ГОТОВО: обновление завершено
-сейчас:     localhost:5055/cinematch@sha256:22532fceba08b661c54c2fa60a4f18fc61cd953eae741ebf6009f66c15d2d8c2
-предыдущий: localhost:5055/cinematch@sha256:2498c33ecad6b2178db82db86ed7deabacd14f43dac272d1c4fe91d557708f95
+[00:43:30] каталог не изменился: фильмов 3, отпечатки совпали
+[00:43:30] ГОТОВО: обновление завершено
+сейчас:     localhost:5055/cinematch@sha256:c7046dca32bc355c56522e982143e2344c129da4baf825fd1907bacba192ee8c
+предыдущий: localhost:5055/cinematch@sha256:b860d1847e0a14daec4a171ef0bba32f3ba7986530382658dabdfedf6363099a
 
 Прогон завершён: обновление и откат прошли
