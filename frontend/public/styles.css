@@ -188,3 +188,6 @@ footer { padding: 1.5rem var(--gap); color: var(--mute); font-size: .9375rem; bo
   .movie-poster { max-width: 13rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::after { animation: none !important; transition: none !important; } }
+.warn[hidden] { display: none; }
+.search-error:not(:empty) { margin-top: .6rem; color: #ffd9a0; font-weight: 650; }
+.mock { background: var(--bulb); color: var(--ink); padding: .4rem var(--gap); font-size: .9375rem; }

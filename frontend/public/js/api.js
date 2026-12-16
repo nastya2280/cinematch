@@ -5,6 +5,8 @@ const config = window.CINEMATCH_CONFIG || {};
 const BASE = String(config.API_URL || "").replace(/\/+$/, "") + "/api";
 const TIMEOUT = Number(config.REQUEST_TIMEOUT_MS) || 10000;
 
+// Строка "false" тоже выключает режим: Boolean("false") дал бы true.
+export const USE_MOCK = String(config.USE_MOCK ?? false) === "true";
 export const LOAD_ERROR = "Не удалось загрузить данные";
 
 export class ApiError extends Error {
@@ -22,6 +24,12 @@ export class ApiError extends Error {
   }
 }
 
+async function send(url, path, options, params) {
+  if (USE_MOCK) return (await import("./mock.js")).respond(path, options, params);
+  const response = await fetch(url, options);
+  return { ok: response.ok, status: response.status, data: await response.json().catch(() => null) };
+}
+
 async function request(path, { method = "GET", body, query, auth = false, signal } = {}) {
   const params = new URLSearchParams(
     Object.entries(query || {}).filter(([, v]) => v !== "" && v !== null && v !== undefined));
@@ -35,12 +43,11 @@ async function request(path, { method = "GET", body, query, auth = false, signal
   const cancel = () => own.abort();
   signal?.addEventListener("abort", cancel);
   try {
-    const response = await fetch(url, {
+    const { ok, status, data } = await send(url, path, {
       method, headers, signal: own.signal, body: body === undefined ? undefined : JSON.stringify(body),
-    });
-    const data = await response.json().catch(() => null);
+    }, params);
     signal?.throwIfAborted();   // ответ пришёл, но экран уже ждёт другой
-    if (!response.ok) throw new ApiError(response.status, data?.details);
+    if (!ok) throw new ApiError(status, data?.details);
     if (data === null) throw new ApiError(0);
     return data;
   } catch (error) {
@@ -51,6 +58,10 @@ async function request(path, { method = "GET", body, query, auth = false, signal
     signal?.removeEventListener("abort", cancel);
   }
 }
+
+// Backend может сообщить, что каталог давно не обновлялся: строкой или объектом {code, message}.
+export const warningText = (warning) => (!warning ? "" : typeof warning === "string" ? warning
+  : warning.message || "Каталог может быть неактуален");
 
 let genresPromise = null;
 

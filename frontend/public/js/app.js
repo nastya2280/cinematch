@@ -1,3 +1,4 @@
+import { USE_MOCK } from "./api.js";
 import { catalogView } from "./catalog.js";
 import { groupsView, groupView, joinView, picksView } from "./groups.js";
 import { movieView } from "./movie.js";
@@ -68,5 +69,6 @@ addEventListener("hashchange", () => render());
 // Иначе браузер прокрутит страницу раньше, чем каталог вернётся на место.
 history.scrollRestoration = "manual";
 document.querySelector(".skip").addEventListener("click", (e) => { e.preventDefault(); main.focus(); });
+if (USE_MOCK) document.body.prepend(h("p", { class: "mock", test: "mock-mode" }, "Демонстрационный режим: данные выдуманы, сервер не используется"));
 showProfile();
 render(true);
