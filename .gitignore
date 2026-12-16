@@ -23,6 +23,7 @@ htmlcov/
 
 # Security scan and delivery reports
 /reports/
+/.deploy/
 
 # Generated coursework reports
 /coursework/seminar13/evidence/

@@ -1,0 +1,11 @@
+# Развёртывание готового образа из реестра, без сборки на стенде.
+# Используется только вместе с compose.yaml, запускает scripts/release.sh.
+services:
+  app:
+    build: !reset null
+    image: ${APP_IMAGE:?Укажите образ с digest, например ghcr.io/nastya2280/cinematch@sha256:...}
+    environment:
+      # Версию стенд берёт из самого образа: значения из compose.yaml перекрыли бы её,
+      # и после отката /api/version показал бы не ту версию.
+      CINEMATCH_VERSION: !reset null
+      CINEMATCH_COMMIT_SHA: !reset null

@@ -26,7 +26,11 @@ services:
       timeout: 3s
       retries: 20
   app:
-    build: .
+    build:
+      context: .
+      args:
+        CINEMATCH_VERSION: ${CINEMATCH_VERSION:-local}
+        CINEMATCH_COMMIT_SHA: ${CINEMATCH_COMMIT_SHA:-unknown}
     read_only: true
     tmpfs:
       - /tmp

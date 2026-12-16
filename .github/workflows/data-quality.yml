@@ -1,5 +1,8 @@
 name: Data quality
-on: [push, pull_request]
+# Запускается из backend.yml: без этих проверок образ не собирается.
+on:
+  workflow_call:
+  workflow_dispatch:
 jobs:
   data-quality:
     runs-on: ubuntu-latest
