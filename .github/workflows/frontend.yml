@@ -10,8 +10,6 @@ permissions:
 jobs:
   ui:
     runs-on: ubuntu-latest
-    env:
-      DB_PASSWORD: isolated_ci_only
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -21,13 +19,21 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements-dev.txt -r requirements-ui.txt
       - run: python -m playwright install --with-deps chromium
-      - name: Запустить стенд с демонстрационным каталогом
-        run: |
-          docker compose up --build --detach --wait
-          curl --fail --silent --retry 20 --retry-delay 2 --retry-all-errors http://127.0.0.1:3000/api/health
-          docker compose exec -T db sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < frontend/demo_catalog.sql
       - name: Проверить интерфейс в браузере
-        run: APP_URL=http://127.0.0.1:3000 python -m pytest tests/ui -q
-      - name: Журналы контейнеров
+        run: bash scripts/test_frontend.sh
+      - name: Назвать упавшие тесты
         if: failure()
-        run: docker compose logs --tail 100
+        run: |
+          python - <<'PY'
+          import pathlib, xml.etree.ElementTree as xml
+          report = pathlib.Path("reports/ui-tests.xml")
+          for case in xml.parse(report).iter("testcase") if report.exists() else ():
+              if case.find("failure") is not None or case.find("error") is not None:
+                  print(f"::error::Упал тест {case.get('name')}")
+          PY
+      - name: Сохранить отчёт
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ui-tests
+          path: reports/ui-tests.xml
