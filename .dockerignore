@@ -3,7 +3,7 @@
 !app/*.py
 !migrations/
 !migrations/*.sql
-!requirements.txt
+!requirements.lock
 !schema.sql
 !enrich.sql
 !etl/
