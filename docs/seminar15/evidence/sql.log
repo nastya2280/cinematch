@@ -1,0 +1,34 @@
+ movies | valid_required | required_pct | invalid_rating | missing_optional_rating |          loaded_from          |           loaded_to           
+--------+----------------+--------------+----------------+-------------------------+-------------------------------+-------------------------------
+      2 |              2 |       100.00 |              0 |                       1 | 2026-12-16 21:19:48.069931+00 | 2026-12-16 21:19:48.069931+00
+(1 row)
+
+ duplicate_ids 
+---------------
+             0
+(1 row)
+
+ broken_genre_links 
+--------------------
+                  0
+(1 row)
+
+    column_name    |        data_type         | is_nullable 
+-------------------+--------------------------+-------------
+ id                | integer                  | NO
+ title             | text                     | NO
+ original_title    | text                     | YES
+ overview          | text                     | YES
+ release_date      | date                     | YES
+ original_language | text                     | YES
+ vote_average      | numeric                  | YES
+ vote_count        | integer                  | YES
+ popularity        | numeric                  | YES
+ poster_path       | text                     | YES
+ backdrop_path     | text                     | YES
+ updated_at        | timestamp with time zone | NO
+ runtime           | integer                  | YES
+ tagline           | text                     | YES
+ details_loaded_at | timestamp with time zone | YES
+(15 rows)
+

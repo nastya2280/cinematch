@@ -1,0 +1,149 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/Administrator/Documents/ChatGPT/cinematch/.venv, got /Users/Administrator/Documents/ChatGPT/cinematch/repository/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/Administrator/Documents/ChatGPT/cinematch/.venv, got /Users/Administrator/Documents/ChatGPT/cinematch/repository/../.venv
+The files belonging to this database system will be owned by user "Administrator".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+creating directory /private/tmp/cm13-psmnw2su/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... Europe/Moscow
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+Success. You can now start the database server using:
+
+    /Applications/Postgres.app/Contents/Versions/18/bin/pg_ctl -D /private/tmp/cm13-psmnw2su/data -l logfile start
+
+waiting for server to start.... done
+server started
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+ALTER TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+BEGIN
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+COMMIT
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+ALTER TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+BEGIN
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+COMMIT
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+ALTER TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+BEGIN
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+COMMIT
+test_tc01_load_and_reload (test_data_quality.DatabaseTests.test_tc01_load_and_reload) ... ok
+test_tc02_reject_missing_title_and_continue (test_data_quality.DatabaseTests.test_tc02_reject_missing_title_and_continue) ... movie_id=1900000003 rejected: title is required and must not be blank
+movie_id=1900000001 rejected: vote_count must fit a nonnegative PostgreSQL integer
+ok
+test_foreign_keys_and_postgresql_types (test_data_quality.IntegrityTests.test_foreign_keys_and_postgresql_types) ... ok
+test_boundaries_and_malformed_values (test_data_quality.ValidationTests.test_boundaries_and_malformed_values) ... ok
+test_fixture_accepts_partial_and_rejects_bad_records (test_data_quality.ValidationTests.test_fixture_accepts_partial_and_rejects_bad_records) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.074s
+
+OK
+test_historical_failure_recovery_and_current_rejection (test_incident.IncidentTests.test_historical_failure_recovery_and_current_rejection) ... TMDB page rejected: results[1], movie_id=1900000002: title is required and must not be blank; no data written
+ok
+test_sql_failure_rolls_back_whole_page (test_incident.IncidentTests.test_sql_failure_rolls_back_whole_page) ... TMDB page database error; page transaction rolled back
+Traceback (most recent call last):
+  File "/Users/Administrator/Documents/ChatGPT/cinematch/repository/etl/data_quality.py", line 98, in ingest_page
+    save_movie(cur, movie)
+    ~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/Administrator/Documents/ChatGPT/cinematch/repository/etl/data_quality.py", line 59, in save_movie
+    cur.execute('INSERT INTO movie_genres (movie_id, genre_id) VALUES (%s, %s)', (movie['id'], genre))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/Administrator/Documents/ChatGPT/cinematch/.venv/lib/python3.14/site-packages/psycopg/cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.ForeignKeyViolation: insert or update on table "movie_genres" violates foreign key constraint "movie_genres_genre_id_fkey"
+DETAIL:  Key (genre_id)=(999) is not present in table "genres".
+ok
+test_valid_import_and_reimport_no_duplicates (test_incident.IncidentTests.test_valid_import_and_reimport_no_duplicates) ... ok
+test_exact_fixture_difference (test_incident.PreflightTests.test_exact_fixture_difference) ... ok
+test_missing_title_and_wrong_types_never_access_database (test_incident.PreflightTests.test_missing_title_and_wrong_types_never_access_database) ... TMDB page rejected: results[1], movie_id=1900000002: title is required and must not be blank; no data written
+TMDB page rejected: results must be an array; no data written
+TMDB page rejected: results[0], movie_id=1: id must be a positive integer; no data written
+TMDB page rejected: results[0], movie_id=1: title must be a string or null; no data written
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.062s
+
+OK
+test_catalog_gate_detects_schema_rating_and_broken_link (test_quality.CatalogTests.test_catalog_gate_detects_schema_rating_and_broken_link) ... ok
+test_rejected_sets_leave_catalog_unchanged (test_quality.CatalogTests.test_rejected_sets_leave_catalog_unchanged) ... TMDB page rejected: results[0], movie_id=None: id must be a positive integer; no data written
+TMDB page rejected: results[0], movie_id=1900000001: title is required and must not be blank; no data written
+TMDB page rejected: results[0], movie_id=1900000001: title is required and must not be blank; no data written
+TMDB page rejected: results[0], movie_id=None: id must be a positive integer; no data written
+TMDB page rejected: results[0], movie_id=1900000001: id must be a positive integer; no data written
+TMDB page rejected: results[0], movie_id=1900000001: title must be a string or null; no data written
+TMDB page rejected: results[0], movie_id=1900000001: vote_average must be a finite number; no data written
+TMDB page rejected: results[0], movie_id=1900000001: vote_average is outside allowed range; no data written
+TMDB page rejected: results[0], movie_id=1900000001: vote_average is outside allowed range; no data written
+TMDB page rejected: results[1], movie_id=1900000001: duplicate id 1900000001 in page; no data written
+TMDB page rejected: results[0], movie_id=1900000001: genre_ids must contain known integer identifiers; no data written
+TMDB page rejected: results must be an array; no data written
+ok
+test_command_exit_codes (test_quality.CommandTests.test_command_exit_codes) ... ok
+test_isolated_rules (test_quality.FixtureTests.test_isolated_rules) ... TMDB page rejected: results[0], movie_id=None: id must be a positive integer; no data written
+TMDB page rejected: results[0], movie_id=1900000001: title is required and must not be blank; no data written
+TMDB page rejected: results[0], movie_id=1900000001: title is required and must not be blank; no data written
+TMDB page rejected: results[0], movie_id=None: id must be a positive integer; no data written
+TMDB page rejected: results[0], movie_id=1900000001: id must be a positive integer; no data written
+TMDB page rejected: results[0], movie_id=1900000001: title must be a string or null; no data written
+TMDB page rejected: results[0], movie_id=1900000001: vote_average must be a finite number; no data written
+TMDB page rejected: results[0], movie_id=1900000001: vote_average is outside allowed range; no data written
+TMDB page rejected: results[0], movie_id=1900000001: vote_average is outside allowed range; no data written
+TMDB page rejected: results[1], movie_id=1900000001: duplicate id 1900000001 in page; no data written
+TMDB page rejected: results[0], movie_id=1900000001: genre_ids must contain known integer identifiers; no data written
+TMDB page rejected: results must be an array; no data written
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.506s
+
+OK
+waiting for server to shut down.... done
+server stopped
