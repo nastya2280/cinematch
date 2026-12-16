@@ -101,7 +101,7 @@ switch_to() {   # switch_to <образ>: общая часть обновлен
   if [ -n "$before" ]; then
     after="$(catalog_state)"; echo "$after" > "$LOGS/$STAMP-catalog-after.log"
     if ! diff <(echo "$before") <(echo "$after"); then die "каталог изменился при смене версии"; fi
-    say "каталог не изменился: $(echo "$after" | grep -m1 '^movies' | cut -d'|' -f1,2 | tr '|' ' '), отпечатки совпали"
+    say "каталог не изменился: $(echo "$after" | sed -n 's/^movies|\([0-9]*\)|.*/фильмов \1/p'), отпечатки совпали"
   fi
   if [ "$current" != "$image" ]; then echo "$current" > "$STATE/previous"; echo "$image" > "$STATE/current"; fi
 }

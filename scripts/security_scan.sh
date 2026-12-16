@@ -3,7 +3,7 @@
 # Запуск:  bash scripts/security_scan.sh cinematch:local
 # Отчёты:  reports/security/   Код возврата: 0 — поставка разрешена, 1 — заблокирована.
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 export MSYS_NO_PATHCONV=1   # Git Bash на Windows не должен менять пути внутри контейнера
 
 IMAGE="${1:?Укажите образ: bash scripts/security_scan.sh cinematch:local}"
