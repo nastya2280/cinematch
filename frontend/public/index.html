@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Синемэтч</title>
+  <meta name="description" content="Подбор фильма для себя и для компании">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="top">
+    <a class="brand" href="#/">Синемэтч</a>
+    <nav aria-label="Разделы">
+      <a href="#/" data-nav="catalog">Каталог</a>
+      <a href="#/picks" data-nav="picks">Для меня</a>
+      <a href="#/groups" data-nav="groups">Группы</a>
+      <a href="#/profile" data-nav="profile" id="nav-profile">Профиль</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer>Данные о фильмах и постеры предоставляет <a href="https://www.themoviedb.org/" rel="noreferrer">TMDB</a>. Сервис использует TMDB API, но не одобрен и не сертифицирован TMDB.</footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Для работы Синемэтча нужен JavaScript.</noscript>
+</body>
+</html>
