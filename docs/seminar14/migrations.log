@@ -1,0 +1,21 @@
+Первый запуск app.migrate
+001_catalog
+002_backend
+
+После обновления Backend
+001_catalog
+002_backend
+003_preference_filters
+
+Повторный запуск app.migrate
+001_catalog
+002_backend
+003_preference_filters
+
+Rollback образа
+001_catalog
+002_backend
+003_preference_filters
+
+Повторный запуск не добавил версий и не выполнил миграции повторно. SQL
+downgrade не выполнялся. Возврат образа проверен с сохранением тома pgdata.
