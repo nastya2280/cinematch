@@ -1,4 +1,4 @@
-import { api, LOAD_ERROR } from "./api.js";
+import { api, LOAD_ERROR, warningText } from "./api.js";
 import { movieFields } from "./fields.js";
 import { personName } from "./store.js";
 import { button, busy, count, genreNames, h, loading, notice, poster, problem, rating, toast } from "./ui.js";
@@ -40,12 +40,16 @@ export const catalogHash = (state) => {
 
 export async function catalogView(root, { query }) {
   const state = fromQuery(query);
-  let genres = [], page = 1, shown = 0, current = null;
+  let genres = [], page = 1, shown = 0, current = null, inFlight = null;
 
   const search = h("input", {
     id: "search", class: "search", type: "search", value: state.q, maxlength: 120, autocomplete: "off",
     placeholder: "Название фильма", enterkeyhint: "search", test: "search-input",
   });
+  const searchError = h("p", { class: "search-error", id: "search-error", role: "alert" });
+  search.setAttribute("aria-describedby", "search-error");
+  search.addEventListener("input", () => { searchError.textContent = ""; });
+  const stale = h("p", { class: "warn", role: "status", test: "catalog-warning", hidden: true });
   const submit = h("button", { class: "btn bulb", type: "submit", test: "search-button" }, "Найти");
   const apply = h("button", { class: "btn", type: "submit", test: "apply-filters" }, "Показать фильмы");
   const panel = h("div", { class: "filters-body" }, loading("Загружаем жанры"));
@@ -89,6 +93,8 @@ export async function catalogView(root, { query }) {
     const { genres: ids, ...rest } = state;
     if (!append) { results.replaceChildren(loading("Ищем фильмы")); total.textContent = ""; more.replaceChildren(); }
     const data = await api.movies({ ...rest, genres: ids.join(","), page, limit: LIMIT }, own.signal);
+    stale.textContent = warningText(data.warning);   // только из последнего ответа
+    stale.hidden = !stale.textContent;
     if (!append) {
       shown = 0;
       if (data.total === 0) {
@@ -116,10 +122,20 @@ export async function catalogView(root, { query }) {
 
   function run(updateUrl = true) {
     if (fields && !fields.validate()) return;
+    if (search.value.trim().length === 1) { 
+      searchError.textContent = "Введите от 2 символов";
+      if (!results.querySelector(".grid")) results.replaceChildren();
+      search.focus();
+      return;
+    }
     collect();
+    const wanted = catalogHash(state);
+    if (inFlight === wanted) return;   // такой же запрос уже отправлен, второй не нужен
     // Адрес хранит запрос: выдачу можно обновить, переслать или вернуть кнопкой «Назад».
     if (updateUrl) history.replaceState(null, "", catalogHash(state));
-    load().catch(fail(() => start()));
+    inFlight = wanted;
+    load().catch((error) => { stale.hidden = true; fail(() => start())(error); })
+      .finally(() => { if (inFlight === wanted) inFlight = null; });
   }
 
   async function start() {
@@ -143,10 +159,10 @@ export async function catalogView(root, { query }) {
   root.append(h("form", { class: "catalog", novalidate: true, onsubmit: (e) => { e.preventDefault(); run(); } },
     h("div", { class: "hero" }, h("div", { class: "hero-in" },
       h("h1", {}, h("label", { for: "search" }, "Что смотрим сегодня?")),
-      h("div", { class: "search-row" }, search, submit))),
+      h("div", { class: "search-row" }, search, submit), searchError)),
     h("div", { class: "catalog-body" }, filters,
       h("section", { "aria-label": "Результаты" },
         h("div", { class: "results-head" }, total, h("label", { class: "sort" }, h("span", { class: "sr" }, "Сортировка"), sort)),
-        results, more))));
+        stale, results, more))));
   await start();
 }

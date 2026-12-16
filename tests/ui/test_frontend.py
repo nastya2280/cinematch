@@ -352,3 +352,149 @@ def test_browser_talks_only_to_our_server(open_page):
     cards(page).first.click()
     expect(page.get_by_test_id("movie-details")).to_be_visible()
     assert [url for url in hosts if not url.startswith((APP_URL, "https://image.tmdb.org/"))] == []
+
+
+def test_one_letter_is_not_sent(open_page):
+    page = open_page()
+    expect(cards(page)).to_have_count(24)
+    sent = []
+    page.on("request", lambda request: sent.append(request.url) if "/api/" in request.url else None)
+    search(page, "М")
+    expect(page.get_by_text("Введите от 2 символов")).to_be_visible()
+    page.wait_for_timeout(300)
+    assert sent == []
+    expect(cards(page)).to_have_count(24)
+
+
+def test_second_click_does_not_repeat_request(open_page):
+    """Н-7: пока ответа нет, тот же запрос второй раз не уходит, индикатор виден."""
+    page = open_page()
+    expect(cards(page)).to_have_count(24)
+    sent, waiting = [], []
+    page.route("**/api/movies?*", lambda route: (sent.append(route.request.url), waiting.append(route)))
+    search(page, "Подвал")
+    expect(page.get_by_test_id("loading")).to_be_visible()
+    page.get_by_test_id("search-button").click()
+    page.get_by_test_id("search-input").press("Enter")
+    page.wait_for_timeout(300)
+    assert len(sent) == 1
+    waiting[0].continue_()
+    expect(cards(page).get_by_test_id("movie-title")).to_have_text(["Подвал"])
+
+
+def test_server_that_never_answers(open_page):
+    page = open_page("#/groups")
+    page.route("**/config.js", lambda route: route.fulfill(
+        content_type="text/javascript", body="window.CINEMATCH_CONFIG = { API_URL: '', REQUEST_TIMEOUT_MS: 700 };"))
+    page.goto(f"{APP_URL}/#/")
+    page.reload()
+    expect(cards(page)).to_have_count(24)
+    page.route("**/api/movies?*", lambda route: None)
+    search(page, "Подвал")
+    expect(page.get_by_test_id("error-state")).to_contain_text("Не удалось загрузить данные")
+    expect(page.get_by_test_id("loading")).to_have_count(0)
+
+
+@pytest.mark.parametrize("warning", ["Каталог может быть неактуален", {"code": "STALE", "message": "Каталог может быть неактуален"}])
+def test_stale_catalog_warning(open_page, warning):
+    """UI-12-01, 02, 05: плашка над списком, после ответа без warning исчезает."""
+    page = open_page()
+    expect(page.get_by_test_id("catalog-warning")).to_be_hidden()
+
+    def stale(route):
+        answer = route.fetch()
+        route.fulfill(response=answer, json={**answer.json(), "warning": warning})
+
+    page.route("**/api/movies?*", stale)
+    search(page, "Подвал")
+    expect(page.get_by_test_id("catalog-warning")).to_have_text("Каталог может быть неактуален")
+    expect(cards(page)).to_have_count(1)
+    expect(page.get_by_test_id("error-state")).to_have_count(0)
+    search(page, "Ыыыфильмкоторогонет")   # UI-12-03: пустой результат и плашка вместе
+    expect(page.get_by_test_id("catalog-warning")).to_be_visible()
+    expect(page.get_by_test_id("empty-state")).to_have_text(EMPTY)
+    page.unroute("**/api/movies?*")
+    search(page, "Крыши")
+    expect(cards(page)).to_have_count(1)
+    expect(page.get_by_test_id("catalog-warning")).to_be_hidden()
+
+
+@pytest.mark.parametrize("width", [360, 1440])
+def test_placeholder_has_poster_size(open_page, width):
+    """TC-07: заглушка того же размера, что постер; сломанная картинка тоже заменяется."""
+    page = open_page("#/groups", width=width)
+    pixel = bytes.fromhex("47494638396101000100800000000000ffffff2c00000000010001000002024401003b")
+    page.route("https://image.tmdb.org/**", lambda route: route.fulfill(body=pixel, content_type="image/gif")
+               if "good" in route.request.url else route.fulfill(status=404))
+
+    def with_posters(route):
+        answer = route.fetch()
+        body = answer.json()
+        for movie, path in zip(body["items"], ("good", "broken")):
+            movie["poster_url"] = f"https://image.tmdb.org/t/p/w500/{path}.jpg"
+        route.fulfill(response=answer, json=body)
+
+    page.route("**/api/movies?*", with_posters)
+    page.goto(f"{APP_URL}/#/")
+    expect(page.get_by_test_id("movie-poster")).to_have_count(1)
+    expect(cards(page).nth(1).get_by_test_id("poster-placeholder")).to_be_visible()
+    sizes = page.locator(".card .poster").evaluate_all(
+        "items => items.slice(0, 2).map(i => { const r = i.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })")
+    assert sizes[0] == sizes[1], sizes
+
+
+def test_mock_mode_works_without_server(open_page):
+    page = open_page("#/groups")
+    page.route("**/config.js", lambda route: route.fulfill(
+        content_type="text/javascript", body="window.CINEMATCH_CONFIG = { USE_MOCK: true };"))
+    sent = []
+    page.on("request", lambda request: sent.append(request.url) if "/api/" in request.url else None)
+    page.goto(f"{APP_URL}/#/")
+    page.reload()
+    sent.clear()
+    expect(page.get_by_test_id("mock-mode")).to_be_visible()
+    expect(cards(page)).to_have_count(24)
+    search(page, "ошибка сервера")
+    expect(page.get_by_test_id("error-state")).to_be_visible()
+    search(page, "Архив")
+    cards(page).first.click()
+    expect(page.get_by_test_id("movie-details")).to_contain_text("Архивариус")
+    page.goto(f"{APP_URL}/#/groups")
+    sign_up(page, "Аня")
+    page.goto(f"{APP_URL}/#/profile")
+    genre(page, "комедия")
+    genre(page, "драма")
+    page.get_by_test_id("save-preferences").click()
+    expect(page.get_by_text("Предпочтения сохранены")).to_be_visible()
+    page.goto(f"{APP_URL}/#/picks")
+    expect(page.get_by_test_id("recommendation").first.get_by_test_id("movie-title")).to_have_text("Тише, идёт съёмка")
+    page.goto(f"{APP_URL}/#/groups")
+    page.get_by_test_id("group-name").fill("Пятница")
+    page.get_by_role("button", name="Создать группу").click()
+    expect(page.get_by_test_id("members")).to_contain_text("Аня")
+    assert sent == []
+
+
+def test_mock_and_server_rank_movies_equally(open_page):
+    """Режим mock не должен обещать другой порядок, чем настоящий API."""
+    def ranked(page):
+        sign_up(page, "Аня")
+        expect(page.get_by_test_id("save-preferences")).to_be_visible()
+        for name in ("драма", "детектив", "триллер"):
+            genre(page, name)
+        page.get_by_test_id("filter-rating").fill("7")
+        page.get_by_test_id("save-preferences").click()
+        expect(page.get_by_text("Предпочтения сохранены")).to_be_visible()
+        page.goto(f"{APP_URL}/#/picks")
+        expect(page.get_by_test_id("recommendation").first).to_be_visible()
+        return page.get_by_test_id("recommendation").get_by_test_id("movie-title").all_inner_texts()
+
+    live = ranked(open_page("#/profile"))
+    mock = open_page("#/groups")
+    mock.route("**/config.js", lambda route: route.fulfill(
+        content_type="text/javascript", body="window.CINEMATCH_CONFIG = { USE_MOCK: true };"))
+    mock.goto(f"{APP_URL}/#/profile")
+    mock.reload()
+    assert len(live) >= 10
+    assert sorted(ranked(mock)) == sorted(live)
+    assert mock.get_by_test_id("recommendation").first.get_by_test_id("movie-title").inner_text() == live[0]

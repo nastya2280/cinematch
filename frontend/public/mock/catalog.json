@@ -1,0 +1,1173 @@
+{
+ "genres": [
+  {
+   "id": 28,
+   "name": "боевик"
+  },
+  {
+   "id": 9648,
+   "name": "детектив"
+  },
+  {
+   "id": 18,
+   "name": "драма"
+  },
+  {
+   "id": 35,
+   "name": "комедия"
+  },
+  {
+   "id": 80,
+   "name": "криминал"
+  },
+  {
+   "id": 10749,
+   "name": "мелодрама"
+  },
+  {
+   "id": 16,
+   "name": "мультфильм"
+  },
+  {
+   "id": 12,
+   "name": "приключения"
+  },
+  {
+   "id": 10751,
+   "name": "семейный"
+  },
+  {
+   "id": 53,
+   "name": "триллер"
+  },
+  {
+   "id": 27,
+   "name": "ужасы"
+  },
+  {
+   "id": 878,
+   "name": "фантастика"
+  },
+  {
+   "id": 14,
+   "name": "фэнтези"
+  }
+ ],
+ "movies": [
+  {
+   "id": 1900001000,
+   "title": "Последний сеанс в «Авроре»",
+   "original_title": "Last Show at the Aurora",
+   "overview": "Киномеханик и билетёрша спасают районный кинотеатр от закрытия.",
+   "release_date": "1987-01-15",
+   "year": 1987,
+   "rating": 7.8,
+   "vote_count": 2671,
+   "runtime": 112,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    18,
+    10749
+   ],
+   "cast": [
+    {
+     "id": 1900000102,
+     "name": "Нина Ардова",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000105,
+     "name": "Олег Ветров",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000100,
+     "name": "Вера Лужина",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000107,
+     "name": "Марк Зимин",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001001,
+   "title": "Орбита молчания",
+   "original_title": "Silent Orbit",
+   "overview": "Экипаж станции перестаёт получать сигналы с Земли и решает, кому верить.",
+   "release_date": "2014-02-15",
+   "year": 2014,
+   "rating": 8.1,
+   "vote_count": 3562,
+   "runtime": 131,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    18,
+    878
+   ],
+   "cast": [
+    {
+     "id": 1900000103,
+     "name": "Пётр Салтыков",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000101,
+     "name": "Глеб Остров",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000100,
+     "name": "Вера Лужина",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000106,
+     "name": "Рита Соловей",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001002,
+   "title": "Соседи сверху",
+   "original_title": "The Upstairs Neighbours",
+   "overview": "Две семьи делят один балкон и одну собаку.",
+   "release_date": "2009-03-15",
+   "year": 2009,
+   "rating": 6.9,
+   "vote_count": 3810,
+   "runtime": 94,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    35
+   ],
+   "cast": [
+    {
+     "id": 1900000101,
+     "name": "Глеб Остров",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000100,
+     "name": "Вера Лужина",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000102,
+     "name": "Нина Ардова",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000107,
+     "name": "Марк Зимин",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001003,
+   "title": "Ночной трамвай",
+   "original_title": "Night Tram",
+   "overview": "Вагоновожатая замечает пассажира, который выходит дважды на одной остановке.",
+   "release_date": "1999-04-15",
+   "year": 1999,
+   "rating": 7.2,
+   "vote_count": 2041,
+   "runtime": 101,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    53,
+    9648
+   ],
+   "cast": [
+    {
+     "id": 1900000101,
+     "name": "Глеб Остров",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000103,
+     "name": "Пётр Салтыков",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000100,
+     "name": "Вера Лужина",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000106,
+     "name": "Рита Соловей",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001004,
+   "title": "Кит по имени Борис",
+   "original_title": "A Whale Named Boris",
+   "overview": "Мальчик из приморского посёлка учит кита возвращаться домой.",
+   "release_date": "2018-05-15",
+   "year": 2018,
+   "rating": 7.6,
+   "vote_count": 2470,
+   "runtime": 88,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    12,
+    16,
+    10751
+   ],
+   "cast": [
+    {
+     "id": 1900000101,
+     "name": "Глеб Остров",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000100,
+     "name": "Вера Лужина",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000105,
+     "name": "Олег Ветров",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000107,
+     "name": "Марк Зимин",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001005,
+   "title": "Формула инея",
+   "original_title": "Frost Formula",
+   "overview": "Химик находит вещество, которое останавливает любое движение.",
+   "release_date": "2021-06-15",
+   "year": 2021,
+   "rating": 6.4,
+   "vote_count": 1791,
+   "runtime": 118,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    53,
+    878
+   ],
+   "cast": [
+    {
+     "id": 1900000102,
+     "name": "Нина Ардова",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000101,
+     "name": "Глеб Остров",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000103,
+     "name": "Пётр Салтыков",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000106,
+     "name": "Рита Соловей",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001006,
+   "title": "Чужой багаж",
+   "original_title": "Someone Else’s Luggage",
+   "overview": "Дирижёр и вор случайно меняются чемоданами в аэропорту.",
+   "release_date": "2005-07-15",
+   "year": 2005,
+   "rating": 7.0,
+   "vote_count": 773,
+   "runtime": 97,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    35,
+    80
+   ],
+   "cast": [
+    {
+     "id": 1900000100,
+     "name": "Вера Лужина",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000101,
+     "name": "Глеб Остров",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000103,
+     "name": "Пётр Салтыков",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000107,
+     "name": "Марк Зимин",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001007,
+   "title": "Дом с зелёной лампой",
+   "original_title": "The Green Lamp House",
+   "overview": "Три поколения одной семьи и лампа, которую никогда не выключают.",
+   "release_date": "1976-08-15",
+   "year": 1976,
+   "rating": 8.4,
+   "vote_count": 638,
+   "runtime": 125,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    18
+   ],
+   "cast": [
+    {
+     "id": 1900000101,
+     "name": "Глеб Остров",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000100,
+     "name": "Вера Лужина",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000104,
+     "name": "Ида Мельник",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000106,
+     "name": "Рита Соловей",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001008,
+   "title": "Погоня за полуднем",
+   "original_title": "Chasing Noon",
+   "overview": "Курьер должен пересечь пустыню, пока не сменилось время.",
+   "release_date": "2011-09-15",
+   "year": 2011,
+   "rating": 6.7,
+   "vote_count": 977,
+   "runtime": 109,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    12,
+    28
+   ],
+   "cast": [
+    {
+     "id": 1900000101,
+     "name": "Глеб Остров",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000105,
+     "name": "Олег Ветров",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000104,
+     "name": "Ида Мельник",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000107,
+     "name": "Марк Зимин",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001009,
+   "title": "Лес помнит",
+   "original_title": "The Forest Remembers",
+   "overview": "Лесник находит на деревьях зарубки с датами из будущего.",
+   "release_date": "2016-10-15",
+   "year": 2016,
+   "rating": 6.1,
+   "vote_count": 1304,
+   "runtime": 103,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    27,
+    9648
+   ],
+   "cast": [
+    {
+     "id": 1900000102,
+     "name": "Нина Ардова",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000101,
+     "name": "Глеб Остров",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000104,
+     "name": "Ида Мельник",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000106,
+     "name": "Рита Соловей",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001010,
+   "title": "Семь писем Марте",
+   "original_title": "Seven Letters to Martha",
+   "overview": "Почтальон отвечает на письма, которые некому доставить.",
+   "release_date": "1994-11-15",
+   "year": 1994,
+   "rating": 7.9,
+   "vote_count": 864,
+   "runtime": 116,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    18,
+    10749
+   ],
+   "cast": [
+    {
+     "id": 1900000105,
+     "name": "Олег Ветров",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000101,
+     "name": "Глеб Остров",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000103,
+     "name": "Пётр Салтыков",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000107,
+     "name": "Марк Зимин",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001011,
+   "title": "Крыши",
+   "original_title": "Rooftops",
+   "overview": "Бригада кровельщиков видит то, чего не должна была видеть.",
+   "release_date": "2023-12-15",
+   "year": 2023,
+   "rating": 7.3,
+   "vote_count": 1343,
+   "runtime": 92,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    28,
+    80
+   ],
+   "cast": [
+    {
+     "id": 1900000100,
+     "name": "Вера Лужина",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000102,
+     "name": "Нина Ардова",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000103,
+     "name": "Пётр Салтыков",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000106,
+     "name": "Рита Соловей",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001012,
+   "title": "Большая рыба на маленькой кухне",
+   "original_title": "Big Fish, Small Kitchen",
+   "overview": "Шеф-повар открывает ресторан на шесть мест.",
+   "release_date": "2012-01-15",
+   "year": 2012,
+   "rating": 6.8,
+   "vote_count": 799,
+   "runtime": 90,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    35,
+    10749
+   ],
+   "cast": [
+    {
+     "id": 1900000101,
+     "name": "Глеб Остров",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000102,
+     "name": "Нина Ардова",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000100,
+     "name": "Вера Лужина",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000107,
+     "name": "Марк Зимин",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001013,
+   "title": "Капитан Дождь",
+   "original_title": "Captain Rain",
+   "overview": "Девочка управляет тучей и опаздывает в школу.",
+   "release_date": "2019-02-15",
+   "year": 2019,
+   "rating": 7.1,
+   "vote_count": 1479,
+   "runtime": 99,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    14,
+    16,
+    10751
+   ],
+   "cast": [
+    {
+     "id": 1900000102,
+     "name": "Нина Ардова",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000104,
+     "name": "Ида Мельник",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000100,
+     "name": "Вера Лужина",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000106,
+     "name": "Рита Соловей",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001014,
+   "title": "Архивариус",
+   "original_title": "The Archivist",
+   "overview": "Сотрудник архива находит дело о собственном исчезновении.",
+   "release_date": "2002-03-15",
+   "year": 2002,
+   "rating": 8.0,
+   "vote_count": 2561,
+   "runtime": 138,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    18,
+    53,
+    9648
+   ],
+   "cast": [
+    {
+     "id": 1900000105,
+     "name": "Олег Ветров",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000102,
+     "name": "Нина Ардова",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000100,
+     "name": "Вера Лужина",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000107,
+     "name": "Марк Зимин",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001015,
+   "title": "Линия прибоя",
+   "original_title": "Surf Line",
+   "overview": null,
+   "release_date": "1990-04-15",
+   "year": 1990,
+   "rating": 6.5,
+   "vote_count": 1389,
+   "runtime": 107,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    12,
+    18
+   ],
+   "cast": [
+    {
+     "id": 1900000102,
+     "name": "Нина Ардова",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000105,
+     "name": "Олег Ветров",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000103,
+     "name": "Пётр Салтыков",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000106,
+     "name": "Рита Соловей",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001016,
+   "title": "Механическое сердце города",
+   "original_title": "Clockwork City",
+   "overview": "Под мостовой старого города до сих пор работает часовой завод.",
+   "release_date": "2007-05-15",
+   "year": 2007,
+   "rating": 7.4,
+   "vote_count": 2972,
+   "runtime": 122,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    12,
+    14
+   ],
+   "cast": [
+    {
+     "id": 1900000102,
+     "name": "Нина Ардова",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000101,
+     "name": "Глеб Остров",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000103,
+     "name": "Пётр Салтыков",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000107,
+     "name": "Марк Зимин",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001017,
+   "title": "Тише, идёт съёмка",
+   "original_title": "Quiet on Set",
+   "overview": "Съёмочная группа снимает фильм о том, как не сняла фильм.",
+   "release_date": "2015-06-15",
+   "year": 2015,
+   "rating": 7.5,
+   "vote_count": 2055,
+   "runtime": 95,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    18,
+    35
+   ],
+   "cast": [
+    {
+     "id": 1900000105,
+     "name": "Олег Ветров",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000101,
+     "name": "Глеб Остров",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000100,
+     "name": "Вера Лужина",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000106,
+     "name": "Рита Соловей",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001018,
+   "title": "Полярная смена",
+   "original_title": "Polar Shift",
+   "overview": "На станции в Арктике время идёт по двум разным часам.",
+   "release_date": "2022-07-15",
+   "year": 2022,
+   "rating": 7.7,
+   "vote_count": 1169,
+   "runtime": 127,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    28,
+    878
+   ],
+   "cast": [
+    {
+     "id": 1900000100,
+     "name": "Вера Лужина",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000102,
+     "name": "Нина Ардова",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000103,
+     "name": "Пётр Салтыков",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000107,
+     "name": "Марк Зимин",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001019,
+   "title": "Мост через ничего",
+   "original_title": "Bridge to Nowhere",
+   "overview": "Инженер строит мост, к которому не ведёт ни одна дорога.",
+   "release_date": "1983-08-15",
+   "year": 1983,
+   "rating": 8.2,
+   "vote_count": 194,
+   "runtime": 141,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    18
+   ],
+   "cast": [
+    {
+     "id": 1900000104,
+     "name": "Ида Мельник",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000103,
+     "name": "Пётр Салтыков",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000102,
+     "name": "Нина Ардова",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000106,
+     "name": "Рита Соловей",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001020,
+   "title": "Подвал",
+   "original_title": "The Basement",
+   "overview": "Новые жильцы слышат, как внизу кто-то включает радио.",
+   "release_date": "2020-09-15",
+   "year": 2020,
+   "rating": 5.8,
+   "vote_count": 1661,
+   "runtime": 86,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    27
+   ],
+   "cast": [
+    {
+     "id": 1900000104,
+     "name": "Ида Мельник",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000100,
+     "name": "Вера Лужина",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000103,
+     "name": "Пётр Салтыков",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000107,
+     "name": "Марк Зимин",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001021,
+   "title": "Двойная экспозиция",
+   "original_title": "Double Exposure",
+   "overview": "Фотограф проявляет плёнку с чужим преступлением.",
+   "release_date": "2010-10-15",
+   "year": 2010,
+   "rating": 7.0,
+   "vote_count": 311,
+   "runtime": 113,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    53,
+    80
+   ],
+   "cast": [
+    {
+     "id": 1900000105,
+     "name": "Олег Ветров",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000101,
+     "name": "Глеб Остров",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000104,
+     "name": "Ида Мельник",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000106,
+     "name": "Рита Соловей",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001022,
+   "title": "Велосипед для Тани",
+   "original_title": "A Bicycle for Tanya",
+   "overview": "Весь двор собирает велосипед из найденных деталей.",
+   "release_date": "1968-11-15",
+   "year": 1968,
+   "rating": 7.9,
+   "vote_count": 607,
+   "runtime": 79,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    18,
+    10751
+   ],
+   "cast": [
+    {
+     "id": 1900000101,
+     "name": "Глеб Остров",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000103,
+     "name": "Пётр Салтыков",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000102,
+     "name": "Нина Ардова",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000107,
+     "name": "Марк Зимин",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001023,
+   "title": "Почта на край света",
+   "original_title": "Mail to the Edge",
+   "overview": "Лётчица везёт одно-единственное письмо на остров без адреса.",
+   "release_date": "2017-12-15",
+   "year": 2017,
+   "rating": 7.4,
+   "vote_count": 2219,
+   "runtime": 105,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    12,
+    35
+   ],
+   "cast": [
+    {
+     "id": 1900000102,
+     "name": "Нина Ардова",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000104,
+     "name": "Ида Мельник",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000105,
+     "name": "Олег Ветров",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000106,
+     "name": "Рита Соловей",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001024,
+   "title": "Тринадцатая рифма",
+   "original_title": "The Thirteenth Rhyme",
+   "overview": "Поэт и следователь читают одно стихотворение по-разному.",
+   "release_date": "2008-01-15",
+   "year": 2008,
+   "rating": 6.6,
+   "vote_count": 3296,
+   "runtime": 111,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [
+    9648,
+    10749
+   ],
+   "cast": [
+    {
+     "id": 1900000103,
+     "name": "Пётр Салтыков",
+     "profile_path": null,
+     "character": "Главная роль"
+    },
+    {
+     "id": 1900000100,
+     "name": "Вера Лужина",
+     "profile_path": null,
+     "character": "Друг"
+    },
+    {
+     "id": 1900000102,
+     "name": "Нина Ардова",
+     "profile_path": null,
+     "character": "Соперник"
+    }
+   ],
+   "directors": [
+    {
+     "id": 1900000107,
+     "name": "Марк Зимин",
+     "profile_path": null
+    }
+   ]
+  },
+  {
+   "id": 1900001025,
+   "title": "Без данных",
+   "original_title": null,
+   "overview": null,
+   "release_date": null,
+   "year": null,
+   "rating": null,
+   "vote_count": null,
+   "runtime": null,
+   "tagline": null,
+   "poster_url": null,
+   "genres": [],
+   "cast": [],
+   "directors": []
+  }
+ ]
+}
