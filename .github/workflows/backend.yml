@@ -106,7 +106,7 @@ jobs:
           docker tag "$IMAGE:$VERSION" "$IMAGE:sha-$GITHUB_SHA"
           docker push "$IMAGE:$VERSION"
           docker push "$IMAGE:sha-$GITHUB_SHA"
-          digest="$(docker image inspect -f '{{join .RepoDigests "\n"}}' "$IMAGE:$VERSION" | grep -m1 "^$IMAGE@" | cut -d@ -f2)"
+          digest="$(docker image inspect -f '{{join .RepoDigests "\n"}}' "$IMAGE:$VERSION" | sed -n "s|^$IMAGE@||p")"
           [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
           {

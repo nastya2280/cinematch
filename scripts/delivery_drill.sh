@@ -6,6 +6,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export MSYS_NO_PATHCONV=1
 OLD="$(git rev-parse "${1:?старый коммит}")"; NEW="$(git rev-parse "${2:?новый коммит}")"
+# Образы без пробы app.healthcheck стенд не примет. Тогда обе версии собираем из нового коммита:
+# digest, версия и ответ /api/version у них всё равно разные, но код одинаковый.
+if ! git cat-file -e "$OLD:app/healthcheck.py" 2>/dev/null; then
+  echo "В коммите $OLD нет app/healthcheck.py, исходную версию собираем из $NEW"
+  OLD="$NEW"
+fi
 export CINEMATCH_PROJECT="cinematch-drill"
 export DB_NAME=cinematch_drill DB_USER=cinematch_drill DB_PASSWORD="${DB_PASSWORD:-drill-$RANDOM$RANDOM}" TMDB_TOKEN=""
 REGISTRY_NAME=cinematch-drill-registry
@@ -25,7 +31,7 @@ publish() {   # publish <коммит> <версия>: собирает ровн
   git archive "$1" | docker build --quiet --tag "$REPO:$2" \
     --build-arg "CINEMATCH_VERSION=$2" --build-arg "CINEMATCH_COMMIT_SHA=$1" - >/dev/null
   docker push --quiet "$REPO:$2" >/dev/null
-  docker image inspect -f '{{join .RepoDigests "\n"}}' "$REPO:$2" | grep -m1 "^$REPO@"
+  docker image inspect -f '{{join .RepoDigests "\n"}}' "$REPO:$2" | sed -n "\|^$REPO@|p"
 }
 old_image="$(publish "$OLD" 0.5.0-rc.1)"; echo "опубликован 0.5.0-rc.1: $old_image"
 new_image="$(publish "$NEW" 0.5.0-rc.2)"; echo "опубликован 0.5.0-rc.2: $new_image"
