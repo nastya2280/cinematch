@@ -20,5 +20,8 @@ htmlcov/
 *.sqlite*
 /backups/
 
+# Security scan and delivery reports
+/reports/
+
 # Generated coursework reports
 /coursework/seminar13/evidence/

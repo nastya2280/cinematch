@@ -1,0 +1,4 @@
+# Скрипты запускаются в Linux-контейнерах и Git Bash: CRLF их ломает.
+*.sh text eol=lf
+Dockerfile text eol=lf
+requirements.lock text eol=lf
