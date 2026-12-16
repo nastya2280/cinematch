@@ -19,7 +19,7 @@ git clone https://github.com/nastya2280/cinematch.git
 cd cinematch
 cp .env.example .env          # затем укажите в .env свой DB_PASSWORD
 docker compose up --build --detach --wait
-python scripts/check_client.py --base-url http://127.0.0.1:8000
+python scripts/check_client.py --base-url http://127.0.0.1:8000   # на macOS и Linux может быть python3
 ```
 
 API отвечает на `http://127.0.0.1:8000/api`, Swagger — на `/docs`. Сразу после запуска каталог пуст: данные загружает ETL, для него нужен `TMDB_TOKEN`. Остановка: `docker compose stop`. Команда `down -v` удаляет том с базой, для обычной остановки она не нужна.
