@@ -498,3 +498,37 @@ def test_mock_and_server_rank_movies_equally(open_page):
     assert len(live) >= 10
     assert sorted(ranked(mock)) == sorted(live)
     assert mock.get_by_test_id("recommendation").first.get_by_test_id("movie-title").inner_text() == live[0]
+
+
+def test_screen_matches_api_answer(open_page):
+    """Семинар 15: карточки и страница фильма показывают ровно то, что пришло в JSON."""
+    page = open_page("#/groups")
+    with page.expect_response(re.compile(r"/api/movies\?")) as info:
+        page.goto(f"{APP_URL}/#/")
+    names = {g["id"]: g["name"] for g in page.request.get(f"{APP_URL}/api/genres").json()}
+    items = info.value.json()["items"]
+    expect(cards(page)).to_have_count(len(items))
+    number = "{:.1f}".format
+
+    def check(box, movie, genre_limit):
+        expect(box.get_by_test_id("movie-title")).to_have_text(movie["title"])
+        for test_id, value in (
+            ("movie-year", movie["year"] and str(movie["year"])),
+            ("movie-rating", movie["rating"] is not None and number(movie["rating"]).replace(".", ",")),
+            ("movie-genres", ", ".join(names[g] for g in movie["genres"][:genre_limit])),
+        ):
+            if value:
+                expect(box.get_by_test_id(test_id)).to_contain_text(value)
+            else:
+                expect(box.get_by_test_id(test_id)).to_have_count(0)
+
+    for index, movie in enumerate(items):
+        check(cards(page).nth(index), movie, 2)
+    for short in items[:3]:
+        movie = page.request.get(f"{APP_URL}/api/movies/{short['id']}").json()
+        page.goto(f"{APP_URL}/#/movie/{movie['id']}")
+        details = page.get_by_test_id("movie-details")
+        check(details, movie, 99)
+        expect(details.get_by_test_id("movie-overview")).to_have_text(movie["overview"] or "Описание отсутствует")
+        for person in movie["cast"] + movie["directors"]:
+            expect(details).to_contain_text(person["name"])
