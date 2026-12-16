@@ -19,6 +19,7 @@ htmlcov/
 *.backup
 *.sqlite*
 /backups/
+/evidence/
 
 # Security scan and delivery reports
 /reports/

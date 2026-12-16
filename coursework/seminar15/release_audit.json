@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-15",
+  "scope": "ID24_Film-61, ID24_Film-66; read-only audit of existing main",
+  "base_sha": "65d2db6f6686b4c1f387a2106369fbfeea73f9ce",
+  "candidate": "feature/ID24_Film-61-66-health-quality (local changes)",
+  "decision": "NOT_ADMITTED_ON_AVAILABLE_EVIDENCE",
+  "meaning": "Не подтверждены все обязательные условия; это не утверждение, что всё приложение не работает.",
+  "local_tests": {
+    "passed": 25,
+    "skipped": 26,
+    "subtests_passed": 49,
+    "failures": 0,
+    "errors": 0,
+    "junit": "evidence/current.xml",
+    "environment": "Python 3.13.5; PostgreSQL integration not executed"
+  },
+  "historical_ci": [
+    {
+      "workflow": "Data quality",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "65d2db6f6686b4c1f387a2106369fbfeea73f9ce",
+      "date": "2026-12-05T18:30:00Z",
+      "url": "https://github.com/nastya2280/cinematch/actions/runs/47553988825"
+    },
+    {
+      "workflow": "Backend",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "65d2db6f6686b4c1f387a2106369fbfeea73f9ce",
+      "date": "2026-12-05T18:29:44Z",
+      "url": "https://github.com/nastya2280/cinematch/actions/runs/47553988823"
+    },
+    {
+      "workflow": "Backend",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "2c97a780e295e5bf1c3950f09a678ddc58d17c9b",
+      "date": "2026-12-05T17:47:40Z",
+      "url": "https://github.com/nastya2280/cinematch/actions/runs/47549848932"
+    },
+    {
+      "workflow": "Data quality",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "2c97a780e295e5bf1c3950f09a678ddc58d17c9b",
+      "date": "2026-12-05T17:47:38Z",
+      "url": "https://github.com/nastya2280/cinematch/actions/runs/47549848925"
+    },
+    {
+      "workflow": "Backend",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "caf56cc8c1e863f64184d6be82773471991fe2e2",
+      "date": "2026-12-03T13:44:13Z",
+      "url": "https://github.com/nastya2280/cinematch/actions/runs/47118705562"
+    }
+  ],
+  "historical_pr": [
+    {
+      "number": 1,
+      "author": "nastya2280",
+      "title": "Замена исходных файлов",
+      "state": "closed",
+      "merged_at": "2026-12-03T13:30:16Z",
+      "url": "https://github.com/nastya2280/cinematch/pull/1",
+      "head": "9afd8215f5633a89f855fe643772d2d98d283324"
+    }
+  ],
+  "model": "docs/quality-model.csv",
+  "gates": [
+    {
+      "condition": "Все обязательные API/UI-сценарии",
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "condition": "Безопасность кандидата",
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "condition": "Реальный каталог и данные",
+      "status": "NOT_CONFIRMED"
+    },
+    {
+      "condition": "Сборка, готовность и восстановление",
+      "status": "PARTIAL"
+    },
+    {
+      "condition": "Независимое ревью и CI одного SHA",
+      "status": "NOT_CONFIRMED"
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-01",
+      "description": "Нет ссылки на Frontend и пользовательской демонстрации",
+      "owner": "Иван",
+      "action": "Блокирует подтверждение пользовательской приёмки",
+      "priority": "Before release evidence"
+    },
+    {
+      "id": "R-02",
+      "description": "В текущем main нет /api/version; не подтверждены CD, публикация образа и пробный rollback",
+      "owner": "Лиза; Алёна",
+      "action": "Незавершённые зависимости семинара 14",
+      "priority": "Before release evidence"
+    },
+    {
+      "id": "R-03",
+      "description": "Нет фактического замера NFR-01: 95% <=2с при 10 пользователях",
+      "owner": "Иван",
+      "action": "Нельзя объявлять производительность подтверждённой",
+      "priority": "Before release evidence"
+    },
+    {
+      "id": "R-04",
+      "description": "Нет отчётов secret/dependency/image scan кандидата; зависимости заданы диапазонами",
+      "owner": "Иван; Алёна",
+      "action": "Нужны результаты безопасности и фиксированная сборка",
+      "priority": "Before release evidence"
+    },
+    {
+      "id": "R-05",
+      "description": "Не подтверждён фактический каталог 1000 фильмов и его качество",
+      "owner": "Настя",
+      "action": "Не заменять контрольными фикстурами",
+      "priority": "Before release evidence"
+    },
+    {
+      "id": "R-06",
+      "description": "Старые примеры Сферы расходятся с текущим API: q/min_rating вместо title/rating, 422 вместо 400",
+      "owner": "Ксения; Лиза; Иван",
+      "action": "Сверять тесты с docs/backend.md и OpenAPI",
+      "priority": "Before release evidence"
+    },
+    {
+      "id": "R-07",
+      "description": "Нет независимого ревью и актуального полного CI для нового изменения",
+      "owner": "Ксения; Алёна",
+      "action": "Нужны PR и проверки кандидата",
+      "priority": "Before release evidence"
+    },
+    {
+      "id": "R-08",
+      "description": "Локальный PostgreSQL не запускается: IPC/shared memory запрещены средой; Docker CLI отсутствует",
+      "owner": "Ксения",
+      "action": "Подтвердить в CI или на отдельном учебном стенде; это ограничение аудита, не дефект приложения",
+      "priority": "Before release evidence"
+    }
+  ],
+  "sfera": {
+    "seminar14": "https://fa.saas.sferaplatform.ru/knowledge/pages?id=1509",
+    "seminar15": "https://fa.saas.sferaplatform.ru/knowledge/pages?id=1510",
+    "health_task": "https://fa.saas.sferaplatform.ru/tasks/task/ID24_Film-61",
+    "quality_task": "https://fa.saas.sferaplatform.ru/tasks/task/ID24_Film-66"
+  },
+  "next_order": [
+    "Подтвердить PR/CI healthcheck",
+    "Иван: ссылка UI, запуск и измерения",
+    "Лиза: приёмочная матрица/тесты и release notes",
+    "Настя: отчёт по контрольному и проектному каталогу",
+    "Алёна: безопасность, deploy/rollback, CI кандидата",
+    "Ксения: проверить все критерии и принять решение; тег 0.5 только после допуска"
+  ]
+}
