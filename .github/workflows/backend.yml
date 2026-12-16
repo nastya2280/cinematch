@@ -78,7 +78,8 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          docker build --tag "$IMAGE:$VERSION" \
+          # Без вложений provenance/sbom: в реестр уходит один манифест, его digest и разворачиваем.
+          docker build --provenance=false --sbom=false --tag "$IMAGE:$VERSION" \
             --build-arg CINEMATCH_VERSION="$VERSION" \
             --build-arg CINEMATCH_COMMIT_SHA="$GITHUB_SHA" .
       - name: Проверить секреты, зависимости и образ
@@ -104,8 +105,19 @@ jobs:
             echo "::error::Версия $VERSION уже опубликована, выпускайте следующую"; exit 1
           fi
           docker tag "$IMAGE:$VERSION" "$IMAGE:sha-$GITHUB_SHA"
-          docker push "$IMAGE:$VERSION"
-          docker push "$IMAGE:sha-$GITHUB_SHA"
+          push() {   # реестр иногда отвечает ошибкой, поэтому три попытки; причину видно в аннотации
+            local output
+            for attempt in 1 2 3; do
+              if output="$(docker push "$1" 2>&1)"; then echo "$output"; return 0; fi
+              echo "$output"
+              echo "Попытка $attempt не удалась"
+              sleep 5
+            done
+            echo "::error::Образ $1 не опубликован: $(tail -n 1 <<< "$output")"
+            return 1
+          }
+          push "$IMAGE:$VERSION"
+          push "$IMAGE:sha-$GITHUB_SHA"
           digest="$(docker image inspect -f '{{join .RepoDigests "\n"}}' "$IMAGE:$VERSION" | sed -n "s|^$IMAGE@||p")"
           [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
