@@ -1,0 +1,77 @@
+опубликован 0.5.0-rc.1: localhost:5055/cinematch@sha256:2498c33ecad6b2178db82db86ed7deabacd14f43dac272d1c4fe91d557708f95
+опубликован 0.5.0-rc.2: localhost:5055/cinematch@sha256:22532fceba08b661c54c2fa60a4f18fc61cd953eae741ebf6009f66c15d2d8c2
+
+### 1. Исходная версия
+[00:37:38] ОБНОВЛЕНИЕ
+[00:37:38] образ: localhost:5055/cinematch@sha256:2498c33ecad6b2178db82db86ed7deabacd14f43dac272d1c4fe91d557708f95
+[00:37:38] версия: 0.5.0-rc.1, коммит: 7ee41406e641758b3c6a045638f1cc3f48394aa1
+[00:37:50] контейнер app: healthy
+PASS health: {'status': 'ok', 'database': 'ok'}
+PASS version: {'version': '0.5.0-rc.1', 'commit_sha': '7ee41406e641758b3c6a045638f1cc3f48394aa1'}
+PASS genres: жанров: 0
+PASS movies: фильмов: 0
+SKIP card: каталог пуст, карточку открыть нельзя
+PASS empty_search: 200, пустой список
+PASS bad_filter: 422 validation_error
+PASS cors: http://localhost:3000 разрешён, посторонний — нет
+Итог: прошло 7, ошибок 0, пропущено 1
+[00:37:51] ГОТОВО: обновление завершено
+[00:37:51] учебный каталог загружен
+
+### 2. Обновление
+[00:37:53] ОБНОВЛЕНИЕ
+[00:37:53] образ: localhost:5055/cinematch@sha256:22532fceba08b661c54c2fa60a4f18fc61cd953eae741ebf6009f66c15d2d8c2
+[00:37:53] версия: 0.5.0-rc.2, коммит: 95c6c0e2b865463c70fcdad4b92657ff91e632d2
+[00:38:00] резервная копия backups/20261217-003752.dump создана и проверена восстановлением
+[00:38:07] контейнер app: healthy
+PASS health: {'status': 'ok', 'database': 'ok'}
+PASS version: {'version': '0.5.0-rc.2', 'commit_sha': '95c6c0e2b865463c70fcdad4b92657ff91e632d2'}
+PASS genres: жанров: 2
+PASS movies: фильмов: 3
+PASS card: id=6315
+PASS empty_search: 200, пустой список
+PASS bad_filter: 422 validation_error
+PASS cors: http://localhost:3000 разрешён, посторонний — нет
+Итог: прошло 8, ошибок 0, пропущено 0
+[00:38:08] каталог не изменился: фильмов 3, отпечатки совпали
+[00:38:08] ГОТОВО: обновление завершено
+
+### 3. Откат
+[00:38:10] ОТКАТ
+[00:38:10] образ: localhost:5055/cinematch@sha256:2498c33ecad6b2178db82db86ed7deabacd14f43dac272d1c4fe91d557708f95
+[00:38:10] версия: 0.5.0-rc.1, коммит: 7ee41406e641758b3c6a045638f1cc3f48394aa1
+[00:38:17] резервная копия backups/20261217-003809.dump создана и проверена восстановлением
+[00:38:24] контейнер app: healthy
+PASS health: {'status': 'ok', 'database': 'ok'}
+PASS version: {'version': '0.5.0-rc.1', 'commit_sha': '7ee41406e641758b3c6a045638f1cc3f48394aa1'}
+PASS genres: жанров: 2
+PASS movies: фильмов: 3
+PASS card: id=6315
+PASS empty_search: 200, пустой список
+PASS bad_filter: 422 validation_error
+PASS cors: http://localhost:3000 разрешён, посторонний — нет
+Итог: прошло 8, ошибок 0, пропущено 0
+[00:38:26] каталог не изменился: фильмов 3, отпечатки совпали
+[00:38:26] ГОТОВО: откат завершён
+
+### 4. Повторное обновление
+[00:38:27] ОБНОВЛЕНИЕ
+[00:38:27] образ: localhost:5055/cinematch@sha256:22532fceba08b661c54c2fa60a4f18fc61cd953eae741ebf6009f66c15d2d8c2
+[00:38:28] версия: 0.5.0-rc.2, коммит: 95c6c0e2b865463c70fcdad4b92657ff91e632d2
+[00:38:34] резервная копия backups/20261217-003826.dump создана и проверена восстановлением
+[00:38:42] контейнер app: healthy
+PASS health: {'status': 'ok', 'database': 'ok'}
+PASS version: {'version': '0.5.0-rc.2', 'commit_sha': '95c6c0e2b865463c70fcdad4b92657ff91e632d2'}
+PASS genres: жанров: 2
+PASS movies: фильмов: 3
+PASS card: id=6315
+PASS empty_search: 200, пустой список
+PASS bad_filter: 422 validation_error
+PASS cors: http://localhost:3000 разрешён, посторонний — нет
+Итог: прошло 8, ошибок 0, пропущено 0
+[00:38:43] каталог не изменился: фильмов 3, отпечатки совпали
+[00:38:43] ГОТОВО: обновление завершено
+сейчас:     localhost:5055/cinematch@sha256:22532fceba08b661c54c2fa60a4f18fc61cd953eae741ebf6009f66c15d2d8c2
+предыдущий: localhost:5055/cinematch@sha256:2498c33ecad6b2178db82db86ed7deabacd14f43dac272d1c4fe91d557708f95
+
+Прогон завершён: обновление и откат прошли
