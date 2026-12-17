@@ -1,6 +1,6 @@
 """Наполняет каталог после запуска сайта. Прерванную загрузку продолжает при следующем старте.
 
-С TMDB_TOKEN загружает 1000 фильмов, без него ставит демонстрационный каталог.
+С TMDB_TOKEN загружает до 5000 фильмов, без него ставит демонстрационный каталог.
 """
 import logging
 import os
@@ -14,7 +14,7 @@ from etl.tmdb import connect
 logger = logging.getLogger("fill_catalog")
 DEMO = Path(__file__).resolve().parents[1] / "frontend" / "demo_catalog.sql"
 IS_DEMO = "id BETWEEN 1900000000 AND 1900999999"
-PAGES = 50
+PAGES = 250  # по 20 фильмов
 
 
 def count(db, where="true"):
