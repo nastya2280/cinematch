@@ -8,3 +8,10 @@
 !enrich.sql
 !etl/
 !etl/*.py
+!deploy/
+!deploy/*.py
+!deploy/start.sh
+!frontend/
+!frontend/demo_catalog.sql
+!frontend/public/
+!frontend/public/**

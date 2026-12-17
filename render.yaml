@@ -1,0 +1,27 @@
+# Бесплатное размещение на render.com, инструкция в docs/hosting.md.
+databases:
+  - name: cinematch-db
+    plan: free
+    region: frankfurt
+    databaseName: cinematch
+    user: cinematch
+    postgresMajorVersion: "17"
+    ipAllowList: []   # доступ только изнутри Render
+
+services:
+  - type: web
+    name: cinematch
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cinematch-db
+          property: connectionString
+      - key: TMDB_TOKEN
+        sync: false   # спросят при создании, в Git не хранится
